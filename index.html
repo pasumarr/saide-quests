@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-palette="hyrule">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Sathya Sai — First-year Math/BBA double degree student at Waterloo &amp; Laurier. AI, languages, games, anime, travel, and figuring things out as I go." />
+  <title>SAIde Quests — Sathya Sai</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Reading progress bar -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress__bar" id="scrollProgress"></div>
+  </div>
+
+  <!-- Subtle tactile grain -->
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- Free-Roaming Electric Companion (100% original SVG art) -->
+  <div class="volt-stage" id="voltStage" aria-label="Interactive roaming electric companion">
+    <div class="volt-trail-layer" id="voltTrail" aria-hidden="true"></div>
+
+    <div class="volt-carrier" id="voltCarrier">
+      <button
+        class="volt-buddy"
+        id="voltBuddy"
+        type="button"
+        data-move="thunderbolt"
+        aria-label="Roaming electric companion — stroke to pet, click for Iron Tail or Thunderbolt"
+        title="Stroke gently to pet! Click for Iron Tail / Thunderbolt!"
+      >
+        <!-- Sleep Zzz bubble (visible during idle naps) -->
+        <span class="volt-zzz" aria-hidden="true">z Z</span>
+
+        <!-- Iron Tail Split-Rock Prop (pops in out of nowhere and slices in half!) -->
+        <svg class="iron-rock" id="ironRock" viewBox="0 0 64 56" fill="none" aria-hidden="true">
+          <g class="rock-half rock-half--left">
+            <path class="rock-fill" d="M8 46 L14 21 L28 9 L33 10 L29 29 L33 46 Z" />
+            <path class="rock-facet" d="M14 21 L28 9 L26 24 L16 32 Z" />
+          </g>
+          <g class="rock-half rock-half--right">
+            <path class="rock-fill" d="M33 10 L48 14 L56 33 L50 46 L33 46 L29 29 Z" />
+            <path class="rock-facet-dark" d="M33 46 L50 46 L56 33 L38 35 Z" />
+          </g>
+          <path class="rock-slash" d="M39 3 L23 53" />
+        </svg>
+
+        <!-- Crackling Lightning Aura / Strike -->
+        <svg class="volt-strike" viewBox="0 0 88 88" fill="none" aria-hidden="true">
+          <path class="strike-bolt strike-bolt--1" d="M18 8 L28 24 L20 26 L30 44" />
+          <path class="strike-bolt strike-bolt--2" d="M72 10 L62 24 L70 27 L58 42" />
+          <path class="strike-bolt strike-bolt--3" d="M10 54 L22 48 L19 58 L30 56" />
+          <path class="strike-bolt strike-bolt--4" d="M78 52 L66 48 L69 58 L58 55" />
+          <circle class="volt-aura" cx="44" cy="48" r="31" />
+        </svg>
+
+        <!-- Speed lines (visible while sprinting / Quick Attack / Agility) -->
+        <svg class="volt-speedlines" viewBox="0 0 88 88" fill="none" aria-hidden="true">
+          <line x1="6" y1="30" x2="22" y2="30" />
+          <line x1="2" y1="44" x2="20" y2="44" />
+          <line x1="8" y1="58" x2="24" y2="58" />
+        </svg>
+
+        <!-- Original Electric Mouse Buddy SVG (flips horizontally to face travel direction) -->
+        <div class="volt-sprite-flip" id="voltFlip">
+          <svg class="volt-svg" viewBox="0 0 88 88" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <!-- Soft ground shadow -->
+            <ellipse class="volt-shadow" cx="43" cy="75" rx="16" ry="3.5" />
+
+            <!-- Jagged Lightning Tail -->
+            <g class="volt-tail">
+              <path class="tail-shape" d="M55 56 L66 47 L62 43 L76 28 L81 36 L68 48 L72 52 L57 62 Z" />
+            </g>
+
+            <!-- Ears -->
+            <g class="volt-ear volt-ear--left">
+              <path class="body-fill" d="M31 35 L20 12 C24 11 32 16 37 29 Z" />
+              <path class="ear-tip" d="M24 20 L20 12 C23 11.5 27 13.5 30 18 Z" />
+            </g>
+            <g class="volt-ear volt-ear--right">
+              <path class="body-fill" d="M53 35 L64 12 C60 11 52 16 47 29 Z" />
+              <path class="ear-tip" d="M60 20 L64 12 C61 11.5 57 13.5 54 18 Z" />
+            </g>
+
+            <!-- Running Legs -->
+            <ellipse class="volt-leg volt-leg--left body-fill" cx="35" cy="70" rx="6" ry="4.2" />
+            <ellipse class="volt-leg volt-leg--right body-fill" cx="50" cy="70" rx="6" ry="4.2" />
+
+            <!-- Body & Head -->
+            <g class="volt-body">
+              <rect class="body-fill" x="28" y="42" width="28" height="27" rx="13" />
+              <circle class="body-fill" cx="42" cy="39" r="15.5" />
+
+              <!-- Eyes -->
+              <g class="volt-eyes">
+                <circle class="eye-dark" cx="36.5" cy="37.5" r="2.6" />
+                <circle class="eye-shine" cx="37.3" cy="36.6" r="0.95" />
+                <circle class="eye-dark" cx="47.5" cy="37.5" r="2.6" />
+                <circle class="eye-shine" cx="48.3" cy="36.6" r="0.95" />
+              </g>
+
+              <!-- Happy Petting Eyes (^ ^) -->
+              <g class="volt-eyes-happy">
+                <path class="happy-arc" d="M33.5 38.2 Q36.5 34.4 39.5 38.2" />
+                <path class="happy-arc" d="M44.5 38.2 Q47.5 34.4 50.5 38.2" />
+              </g>
+
+              <!-- Tiny nose & happy smile -->
+              <polygon class="eye-dark" points="42,40.4 40.8,41.6 43.2,41.6" />
+              <path class="mouth-line" d="M38.5 43.2 Q40.2 45 42 43.4 Q43.8 45 45.5 43.2" />
+
+              <!-- Electric Cheeks -->
+              <circle class="volt-cheek" cx="31.5" cy="43.5" r="3.4" />
+              <circle class="volt-cheek" cx="52.5" cy="43.5" r="3.4" />
+
+              <!-- Paws -->
+              <ellipse class="paw-fill" cx="35" cy="54" rx="3.4" ry="2.4" />
+              <ellipse class="paw-fill" cx="49" cy="54" rx="3.4" ry="2.4" />
+            </g>
+          </svg>
+        </div>
+
+        <span class="volt-move-tag" id="voltMoveTag">THUNDERBOLT</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="monogram" href="#home" aria-label="Sathya Sai Home">
+        <span>SS</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#about" data-nav="about">About</a>
+        <a href="#projects" data-nav="projects">Projects</a>
+        <a href="#worlds" data-nav="worlds">Worlds</a>
+        <a href="#off-clock" data-nav="off-clock">Food &amp; Life</a>
+        <a href="#places" data-nav="places">Places</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          class="icon-btn"
+          id="themeToggle"
+          type="button"
+          aria-label="Toggle light and dark theme"
+          title="Switch light / dark mode"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path>
+          </svg>
+        </button>
+
+        <button
+          class="icon-btn menu-btn"
+          id="menuToggle"
+          type="button"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobileNav"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile" hidden>
+      <a href="#about">01 / About</a>
+      <a href="#projects">02 / Projects</a>
+      <a href="#worlds">03 / Worlds</a>
+      <a href="#off-clock">04 / Food &amp; Life</a>
+      <a href="#places">05 / Places</a>
+      <a href="#contact">06 / Contact</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span class="eyebrow-line" aria-hidden="true"></span>
+            WATERLOO &amp; LAURIER &middot; MATH/BBA DOUBLE DEGREE &middot; YEAR 01
+          </p>
+
+          <h1 class="hero-title">
+            <span class="sai-highlight">SAI</span>de <span class="serif-accent">Quests.</span>
+          </h1>
+
+          <div class="hero-rule" aria-hidden="true">
+            <span></span>
+            <span></span>
+          </div>
+
+          <p class="hero-lead">
+            First-year <strong>Math/BBA double degree</strong> student at the University of Waterloo &amp; Wilfrid Laurier University.
+            Into AI, accents, learning languages, and <span class="serif-inline">figuring it out as I go.</span>
+          </p>
+
+          <div class="rotating-line" aria-live="polite">
+            <span class="mono-prefix">&gt;</span>
+            <span id="rotatingText">Building small weird things &amp; learning in public.</span>
+          </div>
+
+          <div class="hero-cta">
+            <a class="btn btn--primary" href="#projects">See Projects</a>
+            <a class="btn btn--ghost" href="#worlds">What Makes Me, Me</a>
+          </div>
+        </div>
+
+        <!-- Custom interactive geometric compass/astrolabe emblem -->
+        <div class="hero-visual">
+          <button
+            class="emblem-stage"
+            id="heroEmblem"
+            type="button"
+            aria-label="Interactive personal emblem — click to inspect"
+            title="Click to spin the compass"
+          >
+            <svg class="emblem-svg" viewBox="0 0 360 360" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <!-- Outer dashed compass ring -->
+              <circle cx="180" cy="180" r="158" class="emblem-ring emblem-ring--outer" />
+              <circle cx="180" cy="180" r="122" class="emblem-ring emblem-ring--mid" />
+              <circle cx="180" cy="180" r="78" class="emblem-ring emblem-ring--inner" />
+
+              <!-- Crosshair ticks -->
+              <line x1="180" y1="10" x2="180" y2="38" class="emblem-tick" />
+              <line x1="180" y1="322" x2="180" y2="350" class="emblem-tick" />
+              <line x1="10" y1="180" x2="38" y2="180" class="emblem-tick" />
+              <line x1="322" y1="180" x2="350" y2="180" class="emblem-tick" />
+
+              <!-- Diagonal Persona-style dynamic slash lines -->
+              <line x1="68" y1="292" x2="292" y2="68" class="emblem-slash" />
+              <line x1="92" y1="292" x2="292" y2="92" class="emblem-slash emblem-slash--thin" />
+
+              <!-- Four orbiting nodes (Avatar 4 elements) -->
+              <g class="emblem-orbit">
+                <circle cx="180" cy="58" r="5" class="emblem-dot emblem-dot--accent" />
+                <circle cx="302" cy="180" r="4" class="emblem-dot" />
+                <circle cx="180" cy="302" r="4" class="emblem-dot" />
+                <circle cx="58" cy="180" r="5" class="emblem-dot emblem-dot--accent" />
+              </g>
+
+              <!-- Center Zelda-inspired diamond & inner star -->
+              <g class="emblem-core">
+                <polygon points="180,126 226,180 180,234 134,180" class="emblem-diamond" />
+                <polygon points="180,148 206,180 180,212 154,180" class="emblem-diamond emblem-diamond--inner" />
+                <circle cx="180" cy="180" r="6" class="emblem-center-dot" />
+              </g>
+            </svg>
+            <span class="emblem-caption">43.47&deg; N &middot; 80.54&deg; W &middot; TAP COMPASS</span>
+          </button>
+        </div>
+      </div>
+
+      <a class="scroll-cue" href="#about" aria-label="Scroll to About section">
+        <span>SCROLL</span>
+        <span class="scroll-cue__line" aria-hidden="true"></span>
+      </a>
+    </section>
+
+    <!-- 01 — ABOUT -->
+    <section class="section section--alt" id="about">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-eyebrow">01 &mdash; ABOUT</p>
+          <h2 class="section-title">The Short Version</h2>
+          <p class="section-sub">More than a LinkedIn bullet list.</p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-story reveal">
+            <p class="story-lead">
+              I'm a first-year <strong>Math &amp; Business Administration (BBA) double degree</strong> student at the
+              <strong>University of Waterloo &amp; Wilfrid Laurier University</strong>. Right now my main goal is simple: try things,
+              stay curious, and figure it out as I go.
+            </p>
+            <p>
+              I love <strong>AI</strong>—both building with it and poking at how it actually works—and
+              outside of code I'm weirdly obsessed with <strong>accents and learning different languages</strong>.
+              Whether it's picking up a new cadence, building a side project from scratch, or getting lost in
+              a 100-hour RPG, I care way more about making things that feel genuine than looking polished on paper.
+            </p>
+
+            <div class="motto-strip">
+              <span class="mono-label">CURRENT PHILOSOPHY</span>
+              <p class="serif-quote">&ldquo;Let's see how this works out.&rdquo;</p>
+            </div>
+          </div>
+
+          <aside class="about-ledger reveal">
+            <div class="ledger-card">
+              <div class="ledger-row">
+                <span class="ledger-key">SCHOOL</span>
+                <span class="ledger-val">UWaterloo &amp; Wilfrid Laurier</span>
+              </div>
+              <div class="ledger-row">
+                <span class="ledger-key">PROGRAM</span>
+                <span class="ledger-val">Math / BBA Double Degree</span>
+              </div>
+              <div class="ledger-row">
+                <span class="ledger-key">YEAR</span>
+                <span class="ledger-val">First Year</span>
+              </div>
+              <div class="ledger-row">
+                <span class="ledger-key">INTO</span>
+                <span class="ledger-val">AI, Accents &amp; Languages</span>
+              </div>
+              <div class="ledger-row">
+                <span class="ledger-key">GREETING</span>
+                <button class="ledger-btn" id="greetingBtn" type="button" title="Click to switch language">
+                  <span id="greetingText">Hey there!</span>
+                  <span class="ledger-lang" id="greetingLang">EN</span>
+                </button>
+              </div>
+              <div class="ledger-row">
+                <span class="ledger-key">SMASH MAINS</span>
+                <span class="ledger-val">Joker &amp; Pikachu</span>
+              </div>
+              <div class="ledger-row">
+                <span class="ledger-key">STATUS</span>
+                <span class="ledger-val ledger-val--live">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  Shipping v1 from scratch
+                </span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 — PROJECTS -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-eyebrow">02 &mdash; PROJECTS</p>
+          <h2 class="section-title">Stuff I've Been Building</h2>
+          <p class="section-sub">Experiments, tools, and games—each one taught me something new.</p>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card reveal" data-project="bhajamisai">
+            <div class="project-card__top">
+              <span class="mono-index">01 / PRJ</span>
+              <span class="project-tag">APP &middot; WEB</span>
+            </div>
+            <h3 class="project-card__title">BhajamISai</h3>
+            <p class="project-card__desc">
+              A personal devotional / bhajan experience built to make finding, reading, and listening to bhajans effortless and accessible.
+            </p>
+            <div class="project-card__foot">
+              <div class="chip-row">
+                <span class="chip">Personal Build</span>
+                <span class="chip">Interactive</span>
+              </div>
+              <button class="text-link" type="button" data-open-project="bhajamisai">
+                Notes <span aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-project="studyhub">
+            <div class="project-card__top">
+              <span class="mono-index">02 / PRJ</span>
+              <span class="project-tag">PRODUCTIVITY</span>
+            </div>
+            <h3 class="project-card__title">StudyHub</h3>
+            <p class="project-card__desc">
+              A focused workspace built for organizing study sessions, notes, and course prep without drowning in tabs.
+            </p>
+            <div class="project-card__foot">
+              <div class="chip-row">
+                <span class="chip">Student Tool</span>
+                <span class="chip">Web</span>
+              </div>
+              <button class="text-link" type="button" data-open-project="studyhub">
+                Notes <span aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-project="pokemon">
+            <div class="project-card__top">
+              <span class="mono-index">03 / PRJ</span>
+              <span class="project-tag">AI &middot; ML</span>
+            </div>
+            <h3 class="project-card__title">Pok&eacute;mon Match Predictor</h3>
+            <p class="project-card__desc">
+              Combining my love for AI and Pok&eacute;mon—predicting battle outcomes from base stats, type matchups, and battle features.
+            </p>
+            <div class="project-card__foot">
+              <div class="chip-row">
+                <span class="chip">Machine Learning</span>
+                <span class="chip">Pok&eacute;mon</span>
+              </div>
+              <button class="text-link" type="button" data-open-project="pokemon">
+                Notes <span aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-project="godot">
+            <div class="project-card__top">
+              <button class="mono-index secret-trigger" id="godotTrigger" type="button" title="Inspect prototype build">04 / PRJ</button>
+              <span class="project-tag">GAME DEV</span>
+            </div>
+            <h3 class="project-card__title">Some Godot Game</h3>
+            <p class="project-card__desc">
+              A hands-on game dev sandbox in Godot—experimenting with movement feel, game loops, and learning how the games I love are actually built.
+            </p>
+            <div class="project-card__foot">
+              <div class="chip-row">
+                <span class="chip">Godot Engine</span>
+                <span class="chip">Prototype</span>
+              </div>
+              <button class="text-link" type="button" data-open-project="godot">
+                Notes <span aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 — WORLDS / WHAT I LIKE -->
+    <section class="section section--alt" id="worlds">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-eyebrow">03 &mdash; WORLDS</p>
+          <h2 class="section-title">What Makes Me, Me</h2>
+          <p class="section-sub">The games, stories, and characters that live rent-free in my head.</p>
+        </div>
+
+        <div class="worlds-grid">
+          <!-- Legend of Zelda -->
+          <article class="world-card world-card--zelda reveal">
+            <div class="world-card__head">
+              <span class="world-sigil" aria-hidden="true">&loz;</span>
+              <span class="mono-index">GAMES // 01</span>
+            </div>
+            <h3>The Legend of Zelda</h3>
+            <p>
+              Open-ended exploration, quiet sound design, and curiosity rewarded around every corner.
+            </p>
+            <div class="tag-stack">
+              <span>Breath of the Wild</span>
+              <span>Tears of the Kingdom</span>
+            </div>
+          </article>
+
+          <!-- Persona 5 -->
+          <article class="world-card world-card--persona reveal">
+            <div class="world-card__head">
+              <span class="world-sigil" aria-hidden="true">&#9733;</span>
+              <span class="mono-index">GAMES // 02</span>
+            </div>
+            <h3>Persona 5</h3>
+            <p>
+              Unmatched UI swagger, bold typography, acid-jazz soundtrack, and pure style. Favorite character: <strong>Joker</strong>.
+            </p>
+            <div class="tag-stack">
+              <span>Joker</span>
+              <span>Try the PHANTOM palette</span>
+            </div>
+          </article>
+
+          <!-- Super Smash Bros + Pokemon -->
+          <article class="world-card world-card--smash reveal">
+            <div class="world-card__head">
+              <span class="world-sigil" aria-hidden="true">&#9889;</span>
+              <span class="mono-index">GAMES // 03</span>
+            </div>
+            <h3>Smash Bros &amp; Pok&eacute;mon</h3>
+            <p>
+              Fast, technical, and a little chaotic. Switch between my two mains below—and yes, <strong>Pikachu</strong> is my absolute favorite Pok&eacute;mon (iykyk).
+            </p>
+
+            <div class="fighter-picker" role="group" aria-label="Smash Bros Mains">
+              <button
+                class="fighter-pill is-active"
+                type="button"
+                data-fighter="joker"
+              >
+                <span class="fighter-num">#71</span>
+                <span>Joker</span>
+              </button>
+              <button
+                class="fighter-pill"
+                type="button"
+                id="pikachuBtn"
+                data-fighter="pikachu"
+              >
+                <span class="fighter-num">#08</span>
+                <span>Pikachu</span>
+              </button>
+            </div>
+            <p class="fighter-note" id="fighterNote">
+              Joker &mdash; Rebel's Guard, Arsene comebacks, maximum style.
+            </p>
+          </article>
+
+          <!-- Anime -->
+          <article class="world-card world-card--anime reveal">
+            <div class="world-card__head">
+              <span class="world-sigil" aria-hidden="true">&#10022;</span>
+              <span class="mono-index">ANIME // 04</span>
+            </div>
+            <h3>Anime</h3>
+            <p>
+              From massive grand-adventure worldbuilding to quiet, reflective fantasy about time and memory.
+            </p>
+            <div class="dual-mini">
+              <div class="mini-tile">
+                <span class="mini-tile__eyebrow">GRAND LINE</span>
+                <strong>One Piece</strong>
+              </div>
+              <div class="mini-tile">
+                <span class="mini-tile__eyebrow">BEYOND JOURNEY'S END</span>
+                <strong>Frieren</strong>
+              </div>
+            </div>
+          </article>
+
+          <!-- Avatar -->
+          <article class="world-card world-card--avatar reveal">
+            <div class="world-card__head">
+              <span class="world-sigil" aria-hidden="true">&#9678;</span>
+              <span class="mono-index">SERIES // 05</span>
+            </div>
+            <h3>Avatar Universe</h3>
+            <p>
+              Timeless storytelling, heart, and worldbuilding—following <strong>Aang</strong> in <em>The Last Airbender</em> and hyped for <em>Seven Havens</em>.
+            </p>
+
+            <!-- Cinematic Legend-of-Aang-inspired Air Scooter scene with live wind-vortex effects -->
+            <div class="scooter-cinema" aria-label="Cinematic animated wind-nomad riding a swirling air scooter">
+              <img
+                class="scooter-cinema__img"
+                src="./assets/air-scooter.jpg"
+                alt="Cinematic painterly illustration of a wind-nomad gliding on a luminous swirling air scooter above twilight mountains"
+                loading="lazy"
+              />
+              <div class="scooter-cinema__vortex" aria-hidden="true">
+                <svg viewBox="0 0 320 180" fill="none" preserveAspectRatio="xMidYMid slice">
+                  <path class="wind-ribbon wind-ribbon--1" d="M-40 120 Q80 95 160 125 T360 105" />
+                  <path class="wind-ribbon wind-ribbon--2" d="M-30 148 Q110 164 195 134 T360 140" />
+                  <path class="wind-ribbon wind-ribbon--3" d="M-20 68 Q120 42 220 74 T360 58" />
+                  <ellipse class="vortex-halo" cx="158" cy="132" rx="46" ry="26" />
+                </svg>
+                <span class="wind-mote wind-mote--1"></span>
+                <span class="wind-mote wind-mote--2"></span>
+                <span class="wind-mote wind-mote--3"></span>
+                <span class="wind-mote wind-mote--4"></span>
+              </div>
+              <div class="scooter-cinema__vignette" aria-hidden="true"></div>
+              <span class="scooter-cinema__badge">AIR SCOOTER &middot; TAP CYCLE BELOW</span>
+            </div>
+
+            <div class="elements-bar" id="elementsBar" role="group" aria-label="Four elements cycle">
+              <button class="element-btn" type="button" data-element="water">Water</button>
+              <button class="element-btn" type="button" data-element="earth">Earth</button>
+              <button class="element-btn" type="button" data-element="fire">Fire</button>
+              <button class="element-btn" type="button" data-element="air">Air</button>
+            </div>
+          </article>
+
+          <!-- Accents & Languages -->
+          <article class="world-card world-card--lang reveal">
+            <div class="world-card__head">
+              <span class="world-sigil" aria-hidden="true">&sect;</span>
+              <span class="mono-index">CURIOSITY // 06</span>
+            </div>
+            <h3>Accents &amp; Languages</h3>
+            <p>
+              I genuinely love listening to how different languages sound, picking up accents, and seeing how language shapes how people think and joke.
+            </p>
+            <div class="tag-stack">
+              <span>Phonetics</span>
+              <span>Accents</span>
+              <span>New Languages</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 — FOOD & SWIMMING -->
+    <section class="section" id="off-clock">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-eyebrow">04 &mdash; OFF THE CLOCK</p>
+          <h2 class="section-title">Food &amp; Swimming</h2>
+          <p class="section-sub">Strong culinary opinions and self-taught laps.</p>
+        </div>
+
+        <div class="life-grid">
+          <div class="food-panel reveal">
+            <div class="panel-header">
+              <span class="mono-label">FAVORITE CUISINES &amp; DISHES</span>
+              <button class="pani-puri-badge" id="paniPuriBtn" type="button" title="Non-negotiable #1">
+                PANI PURI FOR LIFE
+              </button>
+            </div>
+
+            <ul class="food-list">
+              <li class="food-item food-item--crown">
+                <span class="food-rank">01</span>
+                <div>
+                  <strong>Pani Puri</strong>
+                  <span>Undisputed champion. No debate accepted.</span>
+                </div>
+              </li>
+              <li class="food-item">
+                <span class="food-rank">02</span>
+                <div>
+                  <strong>Biryani</strong>
+                  <span>Spiced, layered, always the right answer.</span>
+                </div>
+              </li>
+              <li class="food-item">
+                <span class="food-rank">03</span>
+                <div>
+                  <strong>Noodles &amp; Fried Rice</strong>
+                  <span>Late-night comfort classics.</span>
+                </div>
+              </li>
+              <li class="food-item">
+                <span class="food-rank">04</span>
+                <div>
+                  <strong>Mediterranean Cuisine</strong>
+                  <span>Fresh, bold, never misses.</span>
+                </div>
+              </li>
+              <li class="food-item">
+                <span class="food-rank">05</span>
+                <div>
+                  <strong>Burritos &amp; Burrito Bowls</strong>
+                  <span>Waterloo student staple.</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="swim-panel reveal">
+            <div class="panel-header">
+              <span class="mono-label">MOVEMENT</span>
+              <span class="mono-index">SELF-TAUGHT</span>
+            </div>
+            <h3>Swimming</h3>
+            <p>
+              Never did swim competitions—I taught myself from scratch. That pretty much sums up how I approach most things: jump in, figure out the rhythm, and keep improving one lap at a time.
+            </p>
+
+            <!-- Subtle animated wave SVG -->
+            <div class="wave-box" aria-hidden="true">
+              <svg viewBox="0 0 400 80" fill="none" preserveAspectRatio="none">
+                <path class="wave-path wave-path--1" d="M0 40 Q 50 15, 100 40 T 200 40 T 300 40 T 400 40" />
+                <path class="wave-path wave-path--2" d="M0 54 Q 50 32, 100 54 T 200 54 T 300 54 T 400 54" />
+              </svg>
+            </div>
+
+            <div class="swim-meta">
+              <span>COMPETITIONS: <strong>0</strong></span>
+              <span>TAUGHT MYSELF: <strong>100%</strong></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 — PLACES I'VE BEEN -->
+    <section class="section section--alt" id="places">
+      <div class="container">
+        <div class="section-head section-head--row reveal">
+          <div>
+            <p class="section-eyebrow">05 &mdash; TRAVEL LOG</p>
+            <h2 class="section-title">Places I've Been</h2>
+            <p class="section-sub">
+              <button class="inline-secret-btn" id="pinsSecretBtn" type="button" title="Check home base">10 pins</button> on the map so far—and counting.
+            </p>
+          </div>
+
+          <div class="filter-bar" role="tablist" aria-label="Filter places by region">
+            <button class="filter-btn is-active" type="button" data-region="all" role="tab" aria-selected="true">All (10)</button>
+            <button class="filter-btn" type="button" data-region="canada" role="tab" aria-selected="false">Canada (4)</button>
+            <button class="filter-btn" type="button" data-region="usa" role="tab" aria-selected="false">USA (5)</button>
+            <button class="filter-btn" type="button" data-region="mexico" role="tab" aria-selected="false">Mexico (1)</button>
+          </div>
+        </div>
+
+        <div class="places-grid" id="placesGrid">
+          <article class="place-card place-card--secret" id="waterlooCard" data-region="canada" hidden>
+            <div class="place-art" aria-hidden="true">
+              <svg viewBox="0 0 240 120" fill="none">
+                <circle cx="120" cy="60" r="38" class="art-stroke-accent" stroke-dasharray="4 4" />
+                <circle cx="120" cy="60" r="18" class="art-stroke" />
+                <polygon points="120,44 132,60 120,76 108,60" class="art-fill-soft" />
+                <line x1="24" y1="96" x2="216" y2="96" class="art-stroke-muted" />
+              </svg>
+            </div>
+            <div class="place-card__meta"><span>00</span><span>HOME BASE</span></div>
+            <h3>Waterloo</h3>
+            <p class="place-sub">Ontario &middot; Math/BBA HQ</p>
+            <p class="place-coords">43.47&deg; N &middot; 80.54&deg; W</p>
+          </article>
+
+          <article class="place-card reveal" data-region="usa">
+            <div class="place-art" aria-hidden="true">
+              <svg viewBox="0 0 240 120" fill="none">
+                <!-- Mount Rainier + Space Needle -->
+                <path d="M18 98 L68 48 L114 98" class="art-fill-soft" />
+                <path d="M52 64 L68 48 L82 62 L73 59 L68 65 L61 60 Z" class="art-stroke-muted" />
+                <line x1="158" y1="22" x2="158" y2="33" class="art-stroke-accent" />
+                <ellipse cx="158" cy="38" rx="20" ry="5" class="art-stroke-accent" />
+                <path d="M148 43 L154 98 M168 43 L162 98 M158 43 L158 98" class="art-stroke" />
+                <line x1="16" y1="98" x2="224" y2="98" class="art-stroke-muted" />
+              </svg>
+            </div>
+            <div class="place-card__meta"><span>01</span><span>USA</span></div>
+            <h3>Seattle</h3>
+            <p class="place-sub">Washington</p>
+            <p class="place-coords">47.61&deg; N &middot; 122.33&deg; W</p>
+          </article>
+
+          <article class="place-card reveal" data-region="canada">
+            <div class="place-art" aria-hidden="true">
+              <svg viewBox="0 0 240 120" fill="none">
+                <!-- Coastal peaks + suspension bridge + water -->
+                <path d="M14 86 L62 34 L106 86 L154 42 L208 86" class="art-fill-soft" />
+                <line x1="92" y1="54" x2="92" y2="86" class="art-stroke-accent" />
+                <line x1="168" y1="54" x2="168" y2="86" class="art-stroke-accent" />
+                <path d="M40 84 Q92 54 130 78 Q168 54 218 84" class="art-stroke" />
+                <path d="M22 98 Q62 93 102 98 T182 98 T224 98" class="art-stroke-muted" />
+              </svg>
+            </div>
+            <div class="place-card__meta"><span>02</span><span>CANADA</span></div>
+            <h3>Vancouver</h3>
+            <p class="place-sub">British Columbia</p>
+            <p class="place-coords">49.28&deg; N &middot; 123.12&deg; W</p>
+          </article>
+
+          <article class="place-card reveal" data-region="canada">
+            <div class="place-art" aria-hidden="true">
+              <svg viewBox="0 0 240 120" fill="none">
+                <!-- CN Tower + Toronto skyline -->
+                <rect x="44" y="64" width="22" height="34" class="art-fill-soft" />
+                <rect x="74" y="52" width="20" height="46" class="art-fill-soft" />
+                <line x1="122" y1="14" x2="122" y2="98" class="art-stroke-accent" />
+                <ellipse cx="122" cy="40" rx="11" ry="4.5" class="art-stroke-accent" />
+                <path d="M117 98 L120 45 M127 98 L124 45" class="art-stroke" />
+                <rect x="146" y="58" width="24" height="40" class="art-fill-soft" />
+                <rect x="176" y="70" width="20" height="28" class="art-fill-soft" />
+                <line x1="18" y1="98" x2="222" y2="98" class="art-stroke-muted" />
+              </svg>
+            </div>
+            <div class="place-card__meta"><span>03</span><span>CANADA</span></div>
+            <h3>Toronto</h3>
+            <p class="place-sub">Ontario</p>
+            <p class="place-coords">43.65&deg; N &middot; 79.38&deg; W</p>
+          </article>
+
+          <article class="place-card reveal" data-region="mexico">
+            <div class="place-art" aria-hidden="true">
+              <svg viewBox="0 0 240 120" fill="none">
+                <!-- Sun + Caribbean waves + palm -->
+                <circle cx="164" cy="42" r="18" class="art-fill-soft" />
+                <circle cx="164" cy="42" r="18" class="art-stroke-accent" />
+                <path d="M62 96 Q68 68 78 46" class="art-stroke" />
+                <path d="M78 46 Q58 38 46 48 M78 46 Q74 28 92 30 M78 46 Q98 40 104 54" class="art-stroke-accent" />
+                <path d="M18 88 Q52 80 86 88 T154 88 T222 88" class="art-stroke" />
+                <path d="M18 100 Q52 93 86 100 T154 100 T222 100" class="art-stroke-muted" />
+              </svg>
+            </div>
+            <div class="place-card__meta"><span>04</span><span>MEXICO</span></div>
+            <h3>Canc&uacute;n</h3>
+            <p class="place-sub">Quintana Roo</p>
+            <p class="place-coords">21.16&deg; N &middot; 86.85&deg; W</p>
+          </article>
+
+          <article class="place-card reveal" data-region="usa">
+            <div class="place-art" aria-hidden="true">
+              <svg viewBox="0 0 240 120" fill="none">
+                <!-- NYC Skyline -->
+                <rect x="34" y="56" width="22" height="42" class="art-fill-soft" />
+                <rect x="64" y="40" width="24" height="58" class="art-fill-soft" />
+                <path d="M118 16 L118 28 L108 38 L108 98 L138 98 L138 38 L128 28 L128 16" class="art-stroke-accent" />
+                <rect x="148" y="46" width="22" height="52" class="art-fill-soft" />
+                <rect x="178" y="62" width="24" height="36" class="art-fill-soft" />
+                <line x1="18" y1="98" x2="222" y2="98" class="art-stroke-muted" />
+              </svg>
+            </div>
+            <div class="place-card__meta"><span>05</span><span>USA</span></div>
+            <h3>New York</h3>
+            <p class="place-sub">New York</p>
+            <p class="place-coords">40.71&deg; N &middot; 74.01&deg; W</p>
+          </article>
+
+          <article class="place-card reveal" data-region="usa">
+            <div class="place-art" aria-hidden="true">
+              <svg viewBox="0 0 240 120" fill="none">
+                <!-- Golden Gate Bridge -->
+                <line x1="76" y1="26" x2="76" y2="96" class="art-stroke-accent" />
+                <line x1="164" y1="26" x2="164" y2="96" class="art-stroke-accent" />
+                <line x1="70" y1="44" x2="82" y2="44" class="art-stroke-accent" />
+                <line x1="158" y1="44" x2="170" y2="44" class="art-stroke-accent" />
+                <path d="M18 74 Q48 64 76 30 Q120 82 164 30 Q192 64 222 74" class="art-stroke-accent" />
+                <line x1="18" y1="78" x2="222" y2="78" class="art-stroke" />
+                <path d="M24 96 Q74 91 124 96 T218 96" class="art-stroke-muted" />
+              </svg>
+            </div>
+            <div class="place-card__meta"><span>06</span><span>USA</span></div>
+            <h3>San Francisco</h3>
+            <p class="place-sub">California</p>
+            <p class="place-coords">37.77&deg; N &middot; 122.42&deg; W</p>
+          </article>
+
+          <article class="place-card reveal" data-region="canada">
+            <div class="place-art" aria-hidden="true">
+              <svg viewBox="0 0 240 120" fill="none">
+                <!-- Banff Rockies + Lake Louise reflection -->
+                <path d="M16 84 L68 28 L108 76 L146 22 L196 84" class="art-fill-soft" />
+                <path d="M16 84 L68 28 L108 76 L146 22 L196 84" class="art-stroke" />
+                <line x1="20" y1="84" x2="220" y2="84" class="art-stroke-accent" />
+                <line x1="54" y1="94" x2="186" y2="94" class="art-stroke-muted" />
+                <line x1="82" y1="103" x2="158" y2="103" class="art-stroke-muted" />
+              </svg>
+            </div>
+            <div class="place-card__meta"><span>07</span><span>CANADA</span></div>
+            <h3>Banff</h3>
+            <p class="place-sub">Alberta</p>
+            <p class="place-coords">51.18&deg; N &middot; 115.57&deg; W</p>
+          </article>
+
+          <article class="place-card reveal" data-region="usa">
+            <div class="place-art" aria-hidden="true">
+              <svg viewBox="0 0 240 120" fill="none">
+                <!-- Grand Canyon layered strata + sun -->
+                <circle cx="120" cy="36" r="14" class="art-stroke-accent" />
+                <path d="M14 58 L72 58 L92 84 L148 84 L168 58 L226 58" class="art-stroke" />
+                <path d="M14 74 L64 74 L84 96 L156 96 L176 74 L226 74" class="art-fill-soft" />
+                <path d="M104 98 Q120 90 136 98" class="art-stroke-accent" />
+              </svg>
+            </div>
+            <div class="place-card__meta"><span>08</span><span>USA</span></div>
+            <h3>Grand Canyon</h3>
+            <p class="place-sub">Arizona</p>
+            <p class="place-coords">36.11&deg; N &middot; 112.11&deg; W</p>
+          </article>
+
+          <article class="place-card reveal" data-region="usa">
+            <div class="place-art" aria-hidden="true">
+              <svg viewBox="0 0 240 120" fill="none">
+                <!-- Mount Hood + PNW Evergreens -->
+                <path d="M92 94 L152 28 L212 94" class="art-fill-soft" />
+                <path d="M134 48 L152 28 L170 48" class="art-stroke-accent" />
+                <polygon points="48,94 60,54 72,94" class="art-stroke" />
+                <polygon points="74,94 84,64 94,94" class="art-stroke-muted" />
+                <line x1="18" y1="94" x2="222" y2="94" class="art-stroke-muted" />
+              </svg>
+            </div>
+            <div class="place-card__meta"><span>09</span><span>USA</span></div>
+            <h3>Portland</h3>
+            <p class="place-sub">Oregon</p>
+            <p class="place-coords">45.52&deg; N &middot; 122.68&deg; W</p>
+          </article>
+
+          <article class="place-card reveal" data-region="canada">
+            <div class="place-art" aria-hidden="true">
+              <svg viewBox="0 0 240 120" fill="none">
+                <!-- Calgary Tower + Foothills -->
+                <path d="M18 96 Q76 58 134 96 Q178 66 222 96" class="art-fill-soft" />
+                <line x1="120" y1="24" x2="120" y2="96" class="art-stroke" />
+                <rect x="108" y="34" width="24" height="8" rx="2" class="art-stroke-accent" />
+                <path d="M116 24 L120 16 L124 24" class="art-stroke-accent" />
+                <line x1="18" y1="96" x2="222" y2="96" class="art-stroke-muted" />
+              </svg>
+            </div>
+            <div class="place-card__meta"><span>10</span><span>CANADA</span></div>
+            <h3>Calgary</h3>
+            <p class="place-sub">Alberta</p>
+            <p class="place-coords">51.05&deg; N &middot; 114.07&deg; W</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 — CONTACT -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-eyebrow">06 &mdash; CONTACT</p>
+          <h2 class="section-title">Say Hello</h2>
+          <p class="section-sub">Always down to talk AI, games, Waterloo life, or side projects.</p>
+        </div>
+
+        <div class="contact-grid reveal">
+          <a class="contact-card" href="https://www.linkedin.com/in/sathyasai-pasumarthi-2350632a0" target="_blank" rel="noreferrer">
+            <span class="contact-card__kicker">01 / PROFESSIONAL</span>
+            <strong>LinkedIn</strong>
+            <span class="contact-card__handle">sathyasai-pasumarthi &rarr;</span>
+          </a>
+
+          <a class="contact-card" href="https://www.instagram.com/pasumar.sai/" target="_blank" rel="noreferrer">
+            <span class="contact-card__kicker">02 / LIFE</span>
+            <strong>Instagram</strong>
+            <span class="contact-card__handle">@pasumar.sai &rarr;</span>
+          </a>
+
+          <a class="contact-card" href="https://github.com/pasumarr" target="_blank" rel="noreferrer">
+            <span class="contact-card__kicker">03 / CODE</span>
+            <strong>GitHub</strong>
+            <span class="contact-card__handle">github.com/pasumarr &rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="monogram monogram--sm">SS</span>
+        <div>
+          <strong>Sathya Sai</strong>
+          <span>built from scratch &middot; waterloo, ontario</span>
+        </div>
+      </div>
+
+      <div class="secrets-tracker" aria-live="polite">
+        <div class="secrets-label">
+          <span>EASTER EGGS</span>
+          <button class="hint-btn" id="hintBtn" type="button">hint?</button>
+        </div>
+        <div class="secrets-slots" id="secretsSlots" aria-label="Secrets found">
+          <span class="secret-pip" data-slot="0"></span>
+          <span class="secret-pip" data-slot="1"></span>
+          <span class="secret-pip" data-slot="2"></span>
+          <span class="secret-pip" data-slot="3"></span>
+          <span class="secret-pip" data-slot="4"></span>
+          <span class="secret-pip" data-slot="5"></span>
+          <span class="secret-pip" data-slot="6"></span>
+          <span class="secret-pip" data-slot="7"></span>
+          <span class="secrets-count" id="secretsCount">0/8</span>
+        </div>
+      </div>
+
+      <div class="footer-right">
+        <a class="back-top" href="#home">&uarr; back to top</a>
+        <span class="copyright">&copy; 2026</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Palette Switcher (bottom-left) -->
+  <div class="palette-dock" role="group" aria-label="Color palette">
+    <button class="palette-btn is-active" type="button" data-palette="hyrule">HYRULE</button>
+    <button class="palette-btn" type="button" data-palette="phantom">PHANTOM</button>
+    <button class="palette-btn" type="button" data-palette="volt">VOLT</button>
+  </div>
+
+  <!-- Subtle Calling-Card Flash Overlay (Persona 5 Easter Egg) -->
+  <div class="phantom-flash" id="phantomFlash" aria-hidden="true"></div>
+
+  <!-- Toast for Easter Eggs & Hints -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+    <span class="toast__eyebrow" id="toastEyebrow">SECRET UNLOCKED</span>
+    <strong class="toast__title" id="toastTitle"></strong>
+    <p class="toast__body" id="toastBody"></p>
+  </div>
+
+  <!-- Native Dialog Modal for Project Notes -->
+  <dialog class="project-dialog" id="projectDialog" aria-labelledby="dialogTitle">
+    <div class="dialog-shell">
+      <div class="dialog-head">
+        <span class="mono-index" id="dialogIndex">01 / PRJ</span>
+        <button class="icon-btn" id="dialogClose" type="button" aria-label="Close project notes">&times;</button>
+      </div>
+      <h3 class="dialog-title" id="dialogTitle"></h3>
+      <p class="dialog-summary" id="dialogSummary"></p>
+      <div class="dialog-steps" id="dialogSteps"></div>
+      <div class="dialog-foot">
+        <span class="mono-label">EDITABLE IN SCRIPT.JS</span>
+        <button class="btn btn--primary" id="dialogDone" type="button">Close</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="./script.js" defer></script>
+</body>
+</html>
