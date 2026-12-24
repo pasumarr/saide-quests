@@ -13,7 +13,7 @@
     href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="./styles.css?v=5" />
+  <link rel="stylesheet" href="./styles.css?v=8" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -347,7 +347,9 @@
 
       <nav class="site-nav" aria-label="Primary">
         <a href="#about" data-nav="about">About</a>
+        <a href="#skills" data-nav="skills">Skills</a>
         <a href="#projects" data-nav="projects">Projects</a>
+        <span class="nav-sep" aria-hidden="true"></span>
         <a href="#worlds" data-nav="worlds">Worlds</a>
         <a href="#off-clock" data-nav="off-clock">Food &amp; Life</a>
         <a href="#places" data-nav="places">Places</a>
@@ -388,12 +390,15 @@
     </div>
 
     <nav class="mobile-nav" id="mobileNav" aria-label="Mobile" hidden>
+      <span class="mobile-nav__group">PART 01 &mdash; RESUME</span>
       <a href="#about">01 / About</a>
-      <a href="#projects">02 / Projects</a>
-      <a href="#worlds">03 / Worlds</a>
-      <a href="#off-clock">04 / Food &amp; Life</a>
-      <a href="#places">05 / Places</a>
-      <a href="#contact">06 / Contact</a>
+      <a href="#skills">02 / Skills</a>
+      <a href="#projects">03 / Projects</a>
+      <span class="mobile-nav__group">PART 02 &mdash; BEYOND THE RESUME</span>
+      <a href="#worlds">04 / Worlds</a>
+      <a href="#off-clock">05 / Food &amp; Life</a>
+      <a href="#places">06 / Places</a>
+      <a href="#contact">07 / Contact</a>
     </nav>
   </header>
 
@@ -417,18 +422,27 @@
           </div>
 
           <p class="hero-lead">
-            First-year <strong>Math/BBA double degree</strong> student at the University of Waterloo &amp; Wilfrid Laurier University.
-            Into AI, accents, learning languages, and <span class="serif-inline">figuring it out as I go.</span>
+            First-year <strong>Math &amp; BBA double degree</strong> student at the University of Waterloo &amp; Wilfrid Laurier University&mdash;bridging quantitative problem-solving, software engineering, and <span class="serif-inline">applied AI from first principles.</span>
           </p>
 
           <div class="rotating-line" aria-live="polite">
             <span class="mono-prefix">&gt;</span>
-            <span id="rotatingText">Building small weird things &amp; learning in public.</span>
+            <span id="rotatingText">Neural networks from scratch in Python &amp; NumPy &mdash; zero black-box ML libraries.</span>
           </div>
 
           <div class="hero-cta">
-            <a class="btn btn--primary" href="#projects">See Projects</a>
-            <a class="btn btn--ghost" href="#worlds">What Makes Me, Me</a>
+            <a class="btn btn--primary" href="#projects">View My Work</a>
+            <a class="btn btn--ghost" href="#beyond">Beyond the Resume</a>
+          </div>
+
+          <div class="hero-links" aria-label="Quick employer links">
+            <a href="mailto:sathyasaipasumarthi@gmail.com">Email <span aria-hidden="true">&nearr;</span></a>
+            <span class="hero-links__dot" aria-hidden="true">&middot;</span>
+            <a href="https://github.com/pasumarr" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">&nearr;</span></a>
+            <span class="hero-links__dot" aria-hidden="true">&middot;</span>
+            <a href="https://www.linkedin.com/in/sathyasai-pasumarthi-2350632a0" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">&nearr;</span></a>
+            <span class="hero-links__dot" aria-hidden="true">&middot;</span>
+            <a href="#contact">Contact <span aria-hidden="true">&darr;</span></a>
           </div>
         </div>
 
@@ -524,27 +538,42 @@
       </a>
     </section>
 
+    <!-- ACT I — THE RESUME -->
+    <div class="act-banner" id="resume" aria-label="Part 01: The Resume">
+      <div class="container act-banner__inner">
+        <div class="act-banner__copy">
+          <span class="act-banner__kicker">PART 01 &mdash; THE RESUME</span>
+          <p class="act-banner__title">Academic &amp; Technical Profile</p>
+        </div>
+        <div class="act-banner__meta">
+          <a class="act-pill" href="#about">01 About</a>
+          <a class="act-pill" href="#skills">02 Skills</a>
+          <a class="act-pill" href="#projects">03 Projects</a>
+          <a class="act-jump" href="#beyond">Beyond the Resume &darr;</a>
+        </div>
+      </div>
+    </div>
+
     <!-- 01 — ABOUT -->
     <section class="section section--alt" id="about">
       <div class="container">
         <div class="section-head reveal">
           <p class="section-eyebrow">01 &mdash; ABOUT</p>
           <h2 class="section-title">The Short Version</h2>
-          <p class="section-sub">More than a LinkedIn bullet list.</p>
+          <p class="section-sub">The real context behind the resume.</p>
         </div>
 
         <div class="about-grid">
           <div class="about-story reveal">
             <p class="story-lead">
-              I'm a first-year <strong>Math &amp; Business Administration (BBA) double degree</strong> student at the
-              <strong>University of Waterloo &amp; Wilfrid Laurier University</strong>. Right now my main goal is simple: try things,
-              stay curious, and figure it out as I go.
+              I'm in my first year of the <strong>Math &amp; Business Administration (BBA) double degree</strong> at the
+              <strong>University of Waterloo &amp; Wilfrid Laurier University</strong>. I like knowing how things actually work under the hood, whether that's the math behind a model or the business logic behind a product.
             </p>
             <p>
-              I love <strong>AI</strong>—both building with it and poking at how it actually works—and
-              outside of code I'm weirdly obsessed with <strong>accents and learning different languages</strong>.
-              Whether it's picking up a new cadence, building a side project from scratch, or getting lost in
-              a 100-hour RPG, I care way more about making things that feel genuine than looking polished on paper.
+              Outside of class, I spend a lot of time building with <strong>AI</strong> and picking up different <strong>accents</strong>. Both come down to curiosity and paying attention to details, which is the same way I approach a new codebase, a technical problem, or working with a new team.
+            </p>
+            <p>
+              Heading into <strong>co-op</strong>, I'm looking to learn fast, take on real problems from scratch, and bring both technical execution and business sense to the table.
             </p>
 
             <div class="motto-strip">
@@ -607,7 +636,7 @@
                 <span class="ledger-key">STATUS</span>
                 <span class="ledger-val ledger-val--live">
                   <span class="status-dot" aria-hidden="true"></span>
-                  Shipping v1 from scratch
+                  Open to Co-op Opportunities
                 </span>
               </div>
             </div>
@@ -616,12 +645,87 @@
       </div>
     </section>
 
-    <!-- 02 — PROJECTS -->
-    <section class="section" id="projects">
+    <!-- 02 — SKILLS & TOOLKIT -->
+    <section class="section" id="skills">
       <div class="container">
         <div class="section-head reveal">
-          <p class="section-eyebrow">02 &mdash; PROJECTS</p>
-          <h2 class="section-title">Stuff I've Been Building</h2>
+          <p class="section-eyebrow">02 &mdash; SKILLS &amp; TOOLKIT</p>
+          <h2 class="section-title">What I Work With</h2>
+          <p class="section-sub">Core languages, quantitative foundations, and tools behind my projects and coursework.</p>
+        </div>
+
+        <div class="skills-grid">
+          <article class="skill-card reveal">
+            <div class="skill-card__head">
+              <span class="mono-index">01 / CODE</span>
+              <span class="skill-card__tag">CORE</span>
+            </div>
+            <h3>Languages</h3>
+            <p class="skill-card__note">Used across my GitHub projects, web builds, and coursework.</p>
+            <div class="skill-chips">
+              <span class="skill-chip">Python</span>
+              <span class="skill-chip">JavaScript</span>
+              <span class="skill-chip">HTML5</span>
+              <span class="skill-chip">CSS3</span>
+            </div>
+          </article>
+
+          <article class="skill-card reveal">
+            <div class="skill-card__head">
+              <span class="mono-index">02 / QUANT</span>
+              <span class="skill-card__tag">AI &amp; MATH</span>
+            </div>
+            <h3>AI, ML &amp; Mathematics</h3>
+            <p class="skill-card__note">Building models from first principles alongside Waterloo Math.</p>
+            <div class="skill-chips">
+              <span class="skill-chip">NumPy</span>
+              <span class="skill-chip">Neural Networks</span>
+              <span class="skill-chip">Linear Algebra</span>
+              <span class="skill-chip">Matrix Math</span>
+              <span class="skill-chip">Calculus</span>
+            </div>
+          </article>
+
+          <article class="skill-card reveal">
+            <div class="skill-card__head">
+              <span class="mono-index">03 / SYSTEMS</span>
+              <span class="skill-card__tag">BUILD</span>
+            </div>
+            <h3>Web, Graphics &amp; Tools</h3>
+            <p class="skill-card__note">Shipping lightweight, responsive interfaces and interactive visuals.</p>
+            <div class="skill-chips">
+              <span class="skill-chip">HTML5 Canvas 2D</span>
+              <span class="skill-chip">Git &amp; GitHub</span>
+              <span class="skill-chip">GitHub Pages</span>
+              <span class="skill-chip">Responsive Design</span>
+              <span class="skill-chip">Godot Engine</span>
+            </div>
+          </article>
+
+          <article class="skill-card reveal">
+            <div class="skill-card__head">
+              <span class="mono-index">04 / BUSINESS</span>
+              <span class="skill-card__tag">LAURIER BBA</span>
+            </div>
+            <h3>Business &amp; Communication</h3>
+            <p class="skill-card__note">Pairing technical execution with product thinking and clear communication.</p>
+            <div class="skill-chips">
+              <span class="skill-chip">Business Analysis</span>
+              <span class="skill-chip">Product Thinking</span>
+              <span class="skill-chip">Problem Decomposition</span>
+              <span class="skill-chip">English &middot; Telugu &middot; Spanish</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 — PROJECTS -->
+    <section class="section section--alt" id="projects">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-eyebrow">03 &mdash; PROJECTS</p>
+          <h2 class="section-title">What I've Been Working On</h2>
           <p class="section-sub">Experiments, tools, and games—each one taught me something new.</p>
         </div>
 
@@ -699,7 +803,7 @@
 
           <article class="project-card reveal" data-project="godot">
             <div class="project-card__top">
-              <button class="mono-index secret-trigger" id="godotTrigger" type="button" title="Inspect prototype build">04 / PRJ</button>
+              <span class="mono-index">04 / PRJ</span>
               <span class="project-tag">COMING UP</span>
             </div>
             <h3 class="project-card__title">Some Godot Game</h3>
@@ -720,11 +824,27 @@
       </div>
     </section>
 
-    <!-- 03 — WORLDS / WHAT I LIKE -->
-    <section class="section section--alt" id="worlds">
+    <!-- ACT II — BEYOND THE RESUME -->
+    <div class="act-banner act-banner--beyond" id="beyond" aria-label="Part 02: Beyond the Resume">
+      <div class="container act-banner__inner">
+        <div class="act-banner__copy">
+          <span class="act-banner__kicker">PART 02 &mdash; BEYOND THE RESUME</span>
+          <p class="act-banner__title">Interests, Habits &amp; Travel</p>
+        </div>
+        <div class="act-banner__meta">
+          <a class="act-pill" href="#worlds">04 Worlds</a>
+          <a class="act-pill" href="#off-clock">05 Off the Clock</a>
+          <a class="act-pill" href="#places">06 Places</a>
+          <a class="act-jump" href="#resume">&uarr; Back to Resume</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 04 — WORLDS / WHAT I LIKE -->
+    <section class="section" id="worlds">
       <div class="container">
         <div class="section-head reveal">
-          <p class="section-eyebrow">03 &mdash; WORLDS</p>
+          <p class="section-eyebrow">04 &mdash; WORLDS</p>
           <h2 class="section-title">What Makes Me, Me</h2>
           <p class="section-sub">The games, stories, and characters that live rent-free in my head.</p>
         </div>
@@ -857,11 +977,11 @@
       </div>
     </section>
 
-    <!-- 04 — FOOD, COFFEE & SWIMMING -->
-    <section class="section" id="off-clock">
+    <!-- 05 — FOOD, COFFEE & SWIMMING -->
+    <section class="section section--alt" id="off-clock">
       <div class="container">
         <div class="section-head reveal">
-          <p class="section-eyebrow">04 &mdash; OFF THE CLOCK</p>
+          <p class="section-eyebrow">05 &mdash; OFF THE CLOCK</p>
           <h2 class="section-title">Food, Coffee &amp; Swimming</h2>
           <p class="section-sub">Strong culinary opinions, heavy Starbucks runs, and self-taught laps.</p>
         </div>
@@ -870,9 +990,9 @@
           <div class="food-panel reveal">
             <div class="panel-header">
               <span class="mono-label">FOOD &amp; CAFFEINE FUEL</span>
-              <button class="pani-puri-badge" id="paniPuriBtn" type="button" title="Non-negotiable #1">
+              <span class="pani-puri-badge">
                 PANI PURI FOR LIFE
-              </button>
+              </span>
             </div>
 
             <ul class="food-list">
@@ -985,21 +1105,21 @@
       </div>
     </section>
 
-    <!-- 05 — PLACES I'VE BEEN -->
-    <section class="section section--alt" id="places">
+    <!-- 06 — PLACES I'VE BEEN -->
+    <section class="section" id="places">
       <div class="container">
         <div class="section-head section-head--row reveal">
           <div>
-            <p class="section-eyebrow">05 &mdash; TRAVEL LOG</p>
+            <p class="section-eyebrow">06 &mdash; TRAVEL LOG</p>
             <h2 class="section-title">Places I've Been</h2>
             <p class="section-sub">
-              <button class="inline-secret-btn" id="pinsSecretBtn" type="button" title="Check home base">13 pins</button> on the map so far—and counting.
+              14 pins on the map so far&mdash;including home base.
             </p>
           </div>
 
           <div class="filter-bar" role="tablist" aria-label="Filter places by region">
-            <button class="filter-btn is-active" type="button" data-region="all" role="tab" aria-selected="true">All (13)</button>
-            <button class="filter-btn" type="button" data-region="canada" role="tab" aria-selected="false">Canada (4)</button>
+            <button class="filter-btn is-active" type="button" data-region="all" role="tab" aria-selected="true">All (14)</button>
+            <button class="filter-btn" type="button" data-region="canada" role="tab" aria-selected="false">Canada (5)</button>
             <button class="filter-btn" type="button" data-region="usa" role="tab" aria-selected="false">USA (5)</button>
             <button class="filter-btn" type="button" data-region="india" role="tab" aria-selected="false">India (3)</button>
             <button class="filter-btn" type="button" data-region="mexico" role="tab" aria-selected="false">Mexico (1)</button>
@@ -1007,7 +1127,7 @@
         </div>
 
         <div class="places-grid" id="placesGrid">
-          <article class="place-card place-card--secret" id="waterlooCard" data-region="canada" hidden>
+          <article class="place-card reveal" id="waterlooCard" data-region="canada">
             <div class="place-photo">
               <img src="./assets/places/waterloo.jpg" alt="University of Waterloo campus" loading="lazy" />
             </div>
@@ -1150,32 +1270,51 @@
       </div>
     </section>
 
-    <!-- 06 — CONTACT -->
-    <section class="section" id="contact">
+    <!-- 07 — CONTACT -->
+    <section class="section section--alt" id="contact">
       <div class="container">
         <div class="section-head reveal">
-          <p class="section-eyebrow">06 &mdash; CONTACT</p>
-          <h2 class="section-title">Say Hello</h2>
-          <p class="section-sub">Always down to talk AI, games, Waterloo life, or side projects.</p>
+          <p class="section-eyebrow">07 &mdash; CONTACT</p>
+          <h2 class="section-title">Get in Touch</h2>
+          <p class="section-sub">Open to co-op opportunities, technical chats, and interesting projects.</p>
         </div>
 
         <div class="contact-grid reveal">
+          <div class="contact-card contact-card--email">
+            <span class="contact-card__kicker">01 / DIRECT</span>
+            <strong>Email</strong>
+            <span class="contact-card__handle">sathyasaipasumarthi@gmail.com</span>
+            <div class="contact-card__actions">
+              <a class="contact-action contact-action--primary" href="mailto:sathyasaipasumarthi@gmail.com">
+                Send Email <span aria-hidden="true">&nearr;</span>
+              </a>
+              <button
+                class="contact-action"
+                id="copyEmailBtn"
+                type="button"
+                data-copy-email="sathyasaipasumarthi@gmail.com"
+              >
+                Copy Address
+              </button>
+            </div>
+          </div>
+
           <a class="contact-card" href="https://www.linkedin.com/in/sathyasai-pasumarthi-2350632a0" target="_blank" rel="noreferrer">
-            <span class="contact-card__kicker">01 / PROFESSIONAL</span>
+            <span class="contact-card__kicker">02 / PROFESSIONAL</span>
             <strong>LinkedIn</strong>
             <span class="contact-card__handle">sathyasai-pasumarthi &rarr;</span>
-          </a>
-
-          <a class="contact-card" href="https://www.instagram.com/pasumar.sai/" target="_blank" rel="noreferrer">
-            <span class="contact-card__kicker">02 / LIFE</span>
-            <strong>Instagram</strong>
-            <span class="contact-card__handle">@pasumar.sai &rarr;</span>
           </a>
 
           <a class="contact-card" href="https://github.com/pasumarr" target="_blank" rel="noreferrer">
             <span class="contact-card__kicker">03 / CODE</span>
             <strong>GitHub</strong>
             <span class="contact-card__handle">github.com/pasumarr &rarr;</span>
+          </a>
+
+          <a class="contact-card" href="https://www.instagram.com/pasumar.sai/" target="_blank" rel="noreferrer">
+            <span class="contact-card__kicker">04 / LIFE</span>
+            <strong>Instagram</strong>
+            <span class="contact-card__handle">@pasumar.sai &rarr;</span>
           </a>
         </div>
       </div>
@@ -1190,24 +1329,6 @@
         <div>
           <strong>Sai Pasumarthi</strong>
           <span>built from scratch &middot; waterloo, ontario</span>
-        </div>
-      </div>
-
-      <div class="secrets-tracker" aria-live="polite">
-        <div class="secrets-label">
-          <span>EASTER EGGS</span>
-          <button class="hint-btn" id="hintBtn" type="button">hint?</button>
-        </div>
-        <div class="secrets-slots" id="secretsSlots" aria-label="Secrets found">
-          <span class="secret-pip" data-slot="0"></span>
-          <span class="secret-pip" data-slot="1"></span>
-          <span class="secret-pip" data-slot="2"></span>
-          <span class="secret-pip" data-slot="3"></span>
-          <span class="secret-pip" data-slot="4"></span>
-          <span class="secret-pip" data-slot="5"></span>
-          <span class="secret-pip" data-slot="6"></span>
-          <span class="secret-pip" data-slot="7"></span>
-          <span class="secrets-count" id="secretsCount">0/8</span>
         </div>
       </div>
 
@@ -1269,12 +1390,9 @@
     </button>
   </div>
 
-  <!-- Subtle Calling-Card Flash Overlay (Persona 5 Easter Egg) -->
-  <div class="phantom-flash" id="phantomFlash" aria-hidden="true"></div>
-
-  <!-- Toast for Easter Eggs & Hints -->
+  <!-- Toast for Play Mode & UI Feedback -->
   <div class="toast" id="toast" role="status" aria-live="polite" hidden>
-    <span class="toast__eyebrow" id="toastEyebrow">SECRET UNLOCKED</span>
+    <span class="toast__eyebrow" id="toastEyebrow">PLAY MODE</span>
     <strong class="toast__title" id="toastTitle"></strong>
     <p class="toast__body" id="toastBody"></p>
   </div>
@@ -1297,6 +1415,6 @@
   </dialog>
 
   <script src="./world-land.js?v=2" defer></script>
-  <script src="./script.js?v=3" defer></script>
+  <script src="./script.js?v=6" defer></script>
 </body>
 </html>

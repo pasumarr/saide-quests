@@ -9,12 +9,15 @@ A handcrafted, zero-framework personal website showcasing who I am as a first-ye
 - **`SAI-01 // PORTABLE` (Hero Showcase):** An interactive 3D-tilting handheld console right next to the hero title with two switchable screens:
   - **3D Earth Globe:** Real Natural Earth coastlines rendered offline onto a sunlit 3D orthographic sphere with drifting clouds, animated flight arcs, and 14 latitude/longitude pins across Canada, the USA, Mexico, and India. Drag to spin, hover pins for coordinates, or use the D-Pad to fly between regions.
   - **Project Cartridges:** Press **`A` (`MODE`)** to flip to an interactive preview of all 4 projects, use the D-Pad to cycle, and press **`B`** to fly home or open project notes.
-- **01 — About:** Background, philosophy, Starbucks Iced Caramel Latte daily fuel, and a clickable greeting switcher cycling through **English, Telugu, Spanish, and Japanese**.
-- **02 — Projects:** Cards + modal breakdowns for **ISai Bhajan Studio (BhajamISai)**, **Pokémon Match Predictor**, **StudyHub** *(Coming Up)*, and **Some Godot Game** *(Coming Up)*.
-- **03 — Worlds:** The games, anime, and stories I love—Zelda, Persona 5, Smash Bros (interactive Joker / Pikachu switcher), One Piece, Frieren, Avatar, and accents/languages.
-- **04 — Off the Clock:** Favorite foods (Pani Puri at #1, Starbucks Iced Caramel Latte at #2) plus an interactive top-down animated swimming pool lane with a live lap counter.
-- **05 — Places I've Been:** 13 destinations (+ hidden **Pin 00 Waterloo**) with region filters (`All`, `Canada`, `USA`, `India`, `Mexico`).
-- **06 — Contact & Extras:** LinkedIn, Instagram (`@pasumar.sai`), GitHub (`pasumarr`), **9 theme combinations** (`Dark / Beige / Light` × `Hyrule / Phantom / Volt`), **8 hidden Easter eggs**, and an opt-in **Play Mode** toggle in the header (clean recruiter-ready view by default; toggle `Play` to unleash roaming **Pikachu**, **Aang**, and the companion dock with Charmander, Squirtle, Bulbasaur, and Aang).
+- **Part 01 — The Resume (`Academic & Technical Profile`):**
+  - **01 — About:** Background, headshot profile card, philosophy, Starbucks Iced Caramel Latte daily fuel, and a clickable greeting switcher.
+  - **02 — Skills & Toolkit:** Core languages, AI/ML & math foundations, web/graphics/tools, and business & communication skills.
+  - **03 — Projects:** Cards + modal breakdowns for **ISai Bhajan Studio (BhajamISai)**, **Pokémon Match Predictor**, **StudyHub** *(Coming Up)*, and **Some Godot Game** *(Coming Up)*.
+- **Part 02 — Beyond the Resume (`Interests, Habits & Travel`):**
+  - **04 — Worlds:** The games, anime, and stories I love—Zelda, Persona 5, Smash Bros (interactive Joker / Pikachu switcher), One Piece, Frieren, Avatar, and accents/languages.
+  - **05 — Off the Clock:** Favorite foods (Pani Puri at #1, Starbucks Iced Caramel Latte at #2) plus an interactive top-down animated swimming pool lane with a live lap counter.
+  - **06 — Places I've Been:** 14 destinations (including **Pin 00 Waterloo**) with region filters (`All`, `Canada`, `USA`, `India`, `Mexico`).
+- **07 — Contact & Extras:** Direct **Email** (`sathyasaipasumarthi@gmail.com` with one-click copy), LinkedIn, GitHub (`pasumarr`), Instagram (`@pasumar.sai`), **9 theme combinations** (`Dark / Beige / Light` × `Hyrule / Phantom / Volt`), and an opt-in **Play Mode** toggle in the header (clean recruiter-ready view by default; toggle `Play` to unleash roaming **Pikachu**, **Aang**, and the companion dock with Charmander, Squirtle, Bulbasaur, and Aang).
 
 ## Project Structure
 

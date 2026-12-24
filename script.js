@@ -33,16 +33,11 @@
     });
   });
 
-  /* ---------- 2. EASTER EGG SYSTEM (8 SITE-WIDE SECRETS) ---------- */
-  const TOTAL_SECRETS = 8;
-  const secretsFound = new Set(JSON.parse(localStorage.getItem("ss-secrets-v3") || "[]"));
-  const secretPips = document.querySelectorAll(".secret-pip");
-  const secretsCount = document.getElementById("secretsCount");
+  /* ---------- 2. TOAST FEEDBACK & PALETTE SWITCHER ---------- */
   const toast = document.getElementById("toast");
   const toastEyebrow = document.getElementById("toastEyebrow");
   const toastTitle = document.getElementById("toastTitle");
   const toastBody = document.getElementById("toastBody");
-  const phantomFlash = document.getElementById("phantomFlash");
   let toastTimer = null;
 
   const showToast = (eyebrow, title, body) => {
@@ -57,52 +52,12 @@
     }, 4400);
   };
 
-  const renderSecrets = () => {
-    const count = secretsFound.size;
-    secretPips.forEach((pip, idx) => {
-      pip.classList.toggle("is-found", idx < count);
-    });
-    if (secretsCount) {
-      secretsCount.textContent = `${count}/${TOTAL_SECRETS}`;
-    }
-  };
-  renderSecrets();
-
-  const unlockSecret = (id, title, body) => {
-    if (secretsFound.has(id)) return;
-    secretsFound.add(id);
-    localStorage.setItem("ss-secrets-v3", JSON.stringify([...secretsFound]));
-    renderSecrets();
-    const isComplete = secretsFound.size === TOTAL_SECRETS;
-    showToast(
-      isComplete
-        ? `ALL ${TOTAL_SECRETS} / ${TOTAL_SECRETS} SECRETS FOUND`
-        : `SECRET FOUND · ${secretsFound.size} / ${TOTAL_SECRETS}`,
-      title,
-      isComplete ? `${body} You discovered every single Easter egg on the site!` : body
-    );
-  };
-
-  // Secret 1: Persona 5 PHANTOM palette
   paletteButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
       const palette = btn.dataset.palette;
       root.setAttribute("data-palette", palette);
       localStorage.setItem("ss-palette", palette);
       syncPaletteButtons(palette);
-
-      if (palette === "phantom") {
-        if (phantomFlash) {
-          phantomFlash.classList.remove("is-active");
-          void phantomFlash.offsetWidth;
-          phantomFlash.classList.add("is-active");
-        }
-        unlockSecret(
-          "phantom",
-          "Looking cool, Joker.",
-          "Calling card sent — PHANTOM palette activated."
-        );
-      }
     });
   });
 
@@ -380,7 +335,6 @@
     let lastPy = 0;
     let hoveredCity = null;
     let selectedCity = cities[0];
-    let hasInteractedGlobe = false;
 
     const project = (v, rY, rX, cx, cy, rad) => {
       const cosY = Math.cos(rY);
@@ -400,16 +354,6 @@
       if (globeCoordsEl) globeCoordsEl.textContent = city.coords;
     };
 
-    const triggerGlobeSecret = () => {
-      if (hasInteractedGlobe) return;
-      hasInteractedGlobe = true;
-      unlockSecret(
-        "compass",
-        "SAI-01 Portable Unlocked",
-        "Tested the interactive 3D Globe & Project Console."
-      );
-    };
-
     const flyToRegion = (idx) => {
       regionIdx = (idx + regionStops.length) % regionStops.length;
       const stop = regionStops[regionIdx];
@@ -419,7 +363,6 @@
       velX = 0;
       selectedCity = stop.city;
       setHud(selectedCity);
-      triggerGlobeSecret();
     };
 
     // Physical Console Button A: Switch between 3D GLOBE and PROJECTS
@@ -430,12 +373,10 @@
       if (consoleModePill) consoleModePill.textContent = consoleMode === "globe" ? "3D GLOBE" : "PROJECTS";
       if (labelBtnB) labelBtnB.textContent = consoleMode === "globe" ? "HOME" : "NOTES";
       if (consoleHint) consoleHint.textContent = consoleMode === "globe" ? "DRAG GLOBE · PRESS A" : "PRESS B FOR NOTES";
-      triggerGlobeSecret();
     });
 
     // Physical Console Button B: Home Base (Globe) or Open Project Notes (Projects)
     consoleBtnB?.addEventListener("click", () => {
-      triggerGlobeSecret();
       if (consoleMode === "globe") {
         flyToRegion(0);
       } else {
@@ -449,7 +390,6 @@
     document.querySelectorAll(".dpad-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         const dir = btn.dataset.dpad;
-        triggerGlobeSecret();
         if (consoleMode === "projects") {
           if (dir === "right" || dir === "down") {
             activeCartIdx = (activeCartIdx + 1) % cartridges.length;
@@ -479,7 +419,6 @@
       lastPx = e.clientX;
       lastPy = e.clientY;
       globeCanvas.setPointerCapture(e.pointerId);
-      triggerGlobeSecret();
     });
 
     globeCanvas.addEventListener("pointermove", (e) => {
@@ -737,7 +676,7 @@
     requestAnimationFrame(drawGlobe);
   }
 
-  // Secret 3: About section Greeting / Languages switcher (EN, TE, ES, JP only)
+  // About section Greeting / Languages switcher (EN, TE, ES, JP only)
   const greetingBtn = document.getElementById("greetingBtn");
   const greetingText = document.getElementById("greetingText");
   const greetingLang = document.getElementById("greetingLang");
@@ -748,40 +687,19 @@
     { text: "ようこそ！", lang: "JP" }
   ];
   let greetingIdx = 0;
-  const visitedLangs = new Set(["EN"]);
 
   greetingBtn?.addEventListener("click", () => {
     greetingIdx = (greetingIdx + 1) % greetings.length;
     const current = greetings[greetingIdx];
-    visitedLangs.add(current.lang);
     if (greetingText && greetingLang) {
       greetingText.textContent = current.text;
       greetingLang.textContent = current.lang;
     }
-    if (visitedLangs.size === greetings.length) {
-      unlockSecret(
-        "polyglot",
-        "Polyglot Ear Unlocked",
-        "Cycled through English, Telugu, Spanish, and Japanese."
-      );
-    }
   });
 
-  // Secret 4: Projects — Some Godot Game prototype build trigger
-  const godotTrigger = document.getElementById("godotTrigger");
-  godotTrigger?.addEventListener("click", () => {
-    unlockSecret(
-      "godot",
-      "Hidden Dev Build Found",
-      "Spotted the secret Godot prototype index in Projects."
-    );
-  });
-
-  // Secret 5: Worlds — Pikachu triple-tap in Smash picker
-  let pikachuTaps = 0;
+  // Worlds — Smash fighter picker
   const fighterPills = document.querySelectorAll(".fighter-pill");
   const fighterNote = document.getElementById("fighterNote");
-  const smashCard = document.querySelector(".world-card--smash");
   const fighterCopy = {
     joker: "Joker — Rebel's Guard, Arsene comebacks, maximum style.",
     pikachu: "Pikachu — Quick Attack edgeguards & undisputed #1 Pokémon (iykyk)."
@@ -794,117 +712,23 @@
       if (fighterNote && fighterCopy[fighter]) {
         fighterNote.textContent = fighterCopy[fighter];
       }
-      if (fighter === "pikachu") {
-        pikachuTaps += 1;
-        if (pikachuTaps >= 3) {
-          smashCard?.classList.add("is-sparking");
-          setTimeout(() => smashCard?.classList.remove("is-sparking"), 1400);
-          unlockSecret(
-            "pikachu",
-            "Pika-Volt Overcharge ⚡",
-            "Absolute favorite Pokémon confirmed (iykyk)."
-          );
-        }
-      }
     });
   });
 
-  // Secret 6: Worlds — Avatar 4 Elements cycle (Water -> Earth -> Fire -> Air)
-  const avatarOrder = ["water", "earth", "fire", "air"];
-  let avatarStep = 0;
-  const elementBtns = document.querySelectorAll(".element-btn");
-  const avatarCard = document.querySelector(".world-card--avatar");
-
-  elementBtns.forEach((btn) => {
+  // Worlds — Avatar 4-element highlight toggles
+  document.querySelectorAll(".element-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
-      const el = btn.dataset.element;
-      if (el === avatarOrder[avatarStep]) {
-        btn.classList.add("is-lit");
-        avatarStep += 1;
-        if (avatarStep === avatarOrder.length) {
-          avatarCard?.classList.add("is-sparking");
-          setTimeout(() => avatarCard?.classList.remove("is-sparking"), 1600);
-          unlockSecret(
-            "avatar",
-            "Avatar State Unlocked",
-            "Water. Earth. Fire. Air. All four elements in cycle."
-          );
-        }
-      } else {
-        // Reset sequence unless restarting from Water
-        elementBtns.forEach((b) => b.classList.remove("is-lit"));
-        if (el === "water") {
-          btn.classList.add("is-lit");
-          avatarStep = 1;
-        } else {
-          avatarStep = 0;
-        }
-      }
+      btn.classList.toggle("is-lit");
     });
-  });
-
-  // Secret 7: Food & Life — Pani Puri badge click
-  const paniPuriBtn = document.getElementById("paniPuriBtn");
-  paniPuriBtn?.addEventListener("click", () => {
-    unlockSecret(
-      "panipuri",
-      "Pani Puri Supremacy",
-      "Crispy shell, spicy mint water, zero regrets."
-    );
-  });
-
-  // Secret 8: Places — Reveal hidden Pin 00 (Waterloo Home Base)
-  const pinsSecretBtn = document.getElementById("pinsSecretBtn");
-  const waterlooCard = document.getElementById("waterlooCard");
-  let waterlooUnlocked = secretsFound.has("waterloo");
-  if (waterlooUnlocked && waterlooCard) {
-    waterlooCard.hidden = false;
-  }
-
-  pinsSecretBtn?.addEventListener("click", () => {
-    waterlooUnlocked = true;
-    if (waterlooCard) {
-      waterlooCard.hidden = false;
-    }
-    unlockSecret(
-      "waterloo",
-      "Pin 00: Home Base Found",
-      "Unlocked Waterloo, Ontario in your travel log."
-    );
-  });
-
-  // Hint button cycles clues for remaining secrets
-  const hintBtn = document.getElementById("hintBtn");
-  const hints = [
-    { id: "compass", text: "Hero: Spin the interactive 3D globe or click one of its region chips." },
-    { id: "phantom", text: "Palette Dock: Switch to Persona 5's PHANTOM mode." },
-    { id: "polyglot", text: "01 About: Click the Greeting row a few times to switch languages." },
-    { id: "godot", text: "02 Projects: Click the '04 / PRJ' label on the Godot card." },
-    { id: "pikachu", text: "03 Worlds: Tap Pikachu in the Smash picker three times." },
-    { id: "avatar", text: "03 Worlds: Click the Avatar elements in cycle order — Water, Earth, Fire, Air." },
-    { id: "panipuri", text: "04 Food & Life: Pay respect to the PANI PURI FOR LIFE badge." },
-    { id: "waterloo", text: "05 Places: Click '13 pins' in the subtitle to reveal Pin 00." }
-  ];
-  let hintIdx = 0;
-
-  hintBtn?.addEventListener("click", () => {
-    const remaining = hints.filter((h) => !secretsFound.has(h.id));
-    if (remaining.length === 0) {
-      showToast("ALL SECRETS FOUND", "8 / 8 Complete", "You found every hidden Easter egg across the site.");
-      return;
-    }
-    const clue = remaining[hintIdx % remaining.length];
-    hintIdx += 1;
-    showToast("HINT", `${TOTAL_SECRETS - remaining.length}/${TOTAL_SECRETS} discovered`, clue.text);
   });
 
   /* ---------- 3. ROTATING HERO TAGLINE ---------- */
   const rotatingText = document.getElementById("rotatingText");
   const lines = [
-    "Building small weird things & learning in public.",
-    "First-year Math/BBA double degree (Waterloo & Laurier) — figuring it out as I go.",
-    "AI, accents, languages, Starbucks coffee, and pani puri for life.",
-    "Joker & Pikachu main (iykyk)."
+    "Neural networks from scratch in Python & NumPy — zero black-box ML libraries.",
+    "ISai Bhajan Studio — search & custom playlists across 3,600+ songs.",
+    "Interactive 3D Earth on the right — custom HTML5 Canvas with zero frameworks.",
+    "Waterloo Math × Laurier BBA — building practical tools & learning fast."
   ];
   let lineIndex = 0;
 
@@ -953,6 +777,7 @@
   const sectionFlavor = {
     home: { move: "idle", label: "EXPLORING" },
     about: { move: "quick-attack", label: "QUICK ATTACK" },
+    skills: { move: "agility", label: "LEVELING UP" },
     projects: { move: "iron-tail", label: "IRON TAIL" },
     worlds: { move: "thunderbolt", label: "THUNDERBOLT ⚡" },
     "off-clock": { move: "happy", label: "PANI PURI HOP" },
@@ -1846,10 +1671,6 @@
     });
 
     placeCards.forEach((card) => {
-      if (card === waterlooCard && !waterlooUnlocked) {
-        card.hidden = true;
-        return;
-      }
       card.hidden = region !== "all" && card.dataset.region !== region;
     });
   };
@@ -1937,6 +1758,50 @@
   dialog?.addEventListener("click", (e) => {
     if (e.target === dialog) {
       dialog.close();
+    }
+  });
+
+  /* ---------- 9. ONE-CLICK COPY EMAIL ---------- */
+  const copyEmailBtn = document.getElementById("copyEmailBtn");
+  let copyResetTimer = null;
+
+  copyEmailBtn?.addEventListener("click", async () => {
+    const email = copyEmailBtn.dataset.copyEmail || "sathyasaipasumarthi@gmail.com";
+    let copied = false;
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(email);
+        copied = true;
+      }
+    } catch {
+      copied = false;
+    }
+
+    if (!copied) {
+      const helper = document.createElement("textarea");
+      helper.value = email;
+      helper.setAttribute("readonly", "");
+      helper.style.position = "fixed";
+      helper.style.opacity = "0";
+      document.body.appendChild(helper);
+      helper.select();
+      try {
+        copied = document.execCommand("copy");
+      } catch {
+        copied = false;
+      }
+      helper.remove();
+    }
+
+    if (copied) {
+      copyEmailBtn.textContent = "Copied ✓";
+      showToast("EMAIL COPIED", email, "Ready to paste into your mail client.");
+      clearTimeout(copyResetTimer);
+      copyResetTimer = setTimeout(() => {
+        copyEmailBtn.textContent = "Copy Address";
+      }, 2200);
+    } else {
+      showToast("EMAIL ADDRESS", email, "Select and copy the address directly from the card.");
     }
   });
 })();
