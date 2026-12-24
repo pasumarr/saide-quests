@@ -940,11 +940,15 @@
   const progressBar = document.getElementById("scrollProgress");
   const sections = document.querySelectorAll("main section[id]");
   const navLinks = document.querySelectorAll(".site-nav a[data-nav]");
+  const voltStage = document.getElementById("voltStage");
+  const pokeballDock = document.getElementById("pokeballDock");
+  const playModeToggle = document.getElementById("playModeToggle");
   const voltCarrier = document.getElementById("voltCarrier");
   const voltBuddy = document.getElementById("voltBuddy");
   const voltFlip = document.getElementById("voltFlip");
   const voltMoveTag = document.getElementById("voltMoveTag");
   const voltTrail = document.getElementById("voltTrail");
+  let playMode = sessionStorage.getItem("ss-play-mode") === "on";
 
   const sectionFlavor = {
     home: { move: "idle", label: "EXPLORING" },
@@ -961,7 +965,7 @@
 
   // Spawn tiny fading golden footstep sparks while sprinting
   const spawnSpark = (x, y) => {
-    if (!voltTrail || prefersReducedMotion) return;
+    if (!playMode || !voltTrail || prefersReducedMotion) return;
     const dot = document.createElement("span");
     dot.className = "volt-spark-dot";
     dot.style.left = `${x + (Math.random() * 14 - 7)}px`;
@@ -972,7 +976,7 @@
 
   // Spawn sky-blue wind puffs behind Aang's air scooter
   const spawnWindPuff = (x, y) => {
-    if (!voltTrail || prefersReducedMotion) return;
+    if (!playMode || !voltTrail || prefersReducedMotion) return;
     const puff = document.createElement("span");
     puff.className = "volt-wind-particle";
     puff.style.left = `${x + (Math.random() * 10 - 5)}px`;
@@ -983,7 +987,7 @@
 
   // Spawn Poké Ball summon/recall red-white beam ring
   const spawnBallBurst = (x, y) => {
-    if (!voltTrail || prefersReducedMotion) return;
+    if (!playMode || !voltTrail || prefersReducedMotion) return;
     const ring = document.createElement("span");
     ring.className = "volt-burst-ring";
     ring.style.left = `${x}px`;
@@ -994,7 +998,7 @@
 
   // Spawn floating duo speech bubble
   const spawnSpeech = (x, y, text) => {
-    if (!voltTrail || prefersReducedMotion) return;
+    if (!playMode || !voltTrail || prefersReducedMotion) return;
     const tag = document.createElement("span");
     tag.className = "volt-speech-pop";
     tag.textContent = text;
@@ -1006,7 +1010,7 @@
 
   // Spawn floating hearts while being petted
   const spawnHeart = (x, y) => {
-    if (!voltTrail || prefersReducedMotion) return;
+    if (!playMode || !voltTrail || prefersReducedMotion) return;
     const heart = document.createElement("span");
     heart.className = "volt-heart-particle";
     heart.textContent = "♥";
@@ -1018,7 +1022,7 @@
 
   // Spawn flying rock debris chips when Iron Tail slices a rock in half
   const spawnRockChips = (x, y) => {
-    if (!voltTrail || prefersReducedMotion) return;
+    if (!playMode || !voltTrail || prefersReducedMotion) return;
     for (let i = 0; i < 6; i += 1) {
       const chip = document.createElement("span");
       chip.className = "volt-chip-particle";
@@ -1120,7 +1124,8 @@
     lastWind: 0,
     facingLeft: false,
     isBusy: false,
-    isPetted: false
+    isPetted: false,
+    isOut: true
   };
 
   // ---------- BONUS POKÉMON (EMBER & AQUA) ----------
@@ -1149,7 +1154,7 @@
     };
 
     buddy?.addEventListener("click", () => {
-      if (st.isBusy) return;
+      if (!playMode || st.isBusy) return;
       st.isBusy = true;
       buddy.classList.add("is-attacking");
       if (tag) tag.textContent = attackLabel;
@@ -1158,6 +1163,7 @@
         st.isBusy = false;
         buddy.classList.remove("is-attacking");
         if (tag) tag.textContent = defaultLabel;
+        if (!playMode) return;
         const p = randomViewportPoint(true);
         st.tx = p.x;
         st.ty = p.y;
@@ -1206,20 +1212,22 @@
   };
 
   const triggerThunderbolt = (thenDash = true) => {
-    if (!voltBuddy || buddyState.isBusy || !buddyState.isOut) return;
+    if (!playMode || !voltBuddy || buddyState.isBusy || !buddyState.isOut) return;
     buddyState.isBusy = true;
     buddyState.lastActivity = performance.now();
     voltBuddy.classList.add("is-zapping");
     setBuddyMove("thunderbolt", "THUNDERBOLT ⚡");
 
     for (let i = 0; i < 6; i += 1) {
-      setTimeout(() => spawnSpark(buddyState.x + 36, buddyState.y + 40), i * 55);
+      setTimeout(() => {
+        if (playMode) spawnSpark(buddyState.x + 36, buddyState.y + 40);
+      }, i * 55);
     }
 
     setTimeout(() => {
       buddyState.isBusy = false;
       voltBuddy.classList.remove("is-zapping");
-      if (thenDash && !buddyState.isPetted) {
+      if (playMode && thenDash && !buddyState.isPetted) {
         pickNextWaypoint(true);
         buddyState.restingUntil = 0;
         setBuddyMove("volt-tackle", "VOLT TACKLE ⚡");
@@ -1229,7 +1237,7 @@
 
   // 360° Acrobatic Backflip with golden trail sparks!
   const triggerBackflip = (thenDash = false) => {
-    if (!voltBuddy || buddyState.isBusy || !buddyState.isOut) return;
+    if (!playMode || !voltBuddy || buddyState.isBusy || !buddyState.isOut) return;
     buddyState.isBusy = true;
     buddyState.lastActivity = performance.now();
     voltBuddy.classList.remove("is-running", "is-flipping");
@@ -1238,12 +1246,15 @@
     setBuddyMove("happy", "BACKFLIP! ⚡");
 
     for (let i = 0; i < 5; i += 1) {
-      setTimeout(() => spawnSpark(buddyState.x + 36, buddyState.y + 34 - i * 4), i * 95);
+      setTimeout(() => {
+        if (playMode) spawnSpark(buddyState.x + 36, buddyState.y + 34 - i * 4);
+      }, i * 95);
     }
 
     setTimeout(() => {
       buddyState.isBusy = false;
       voltBuddy.classList.remove("is-flipping");
+      if (!playMode) return;
       if (thenDash && !buddyState.isPetted) {
         pickNextWaypoint(true);
         buddyState.restingUntil = 0;
@@ -1256,7 +1267,7 @@
 
   // Iron Tail rock-splitting move!
   const triggerIronTailSplit = (thenDash = false) => {
-    if (!voltBuddy || buddyState.isBusy || !buddyState.isOut) return;
+    if (!playMode || !voltBuddy || buddyState.isBusy || !buddyState.isOut) return;
     buddyState.isBusy = true;
     buddyState.lastActivity = performance.now();
     voltBuddy.classList.remove("is-running", "is-iron-splitting");
@@ -1265,6 +1276,7 @@
     setBuddyMove("iron-tail", "IRON TAIL!");
 
     setTimeout(() => {
+      if (!playMode) return;
       const rockX = buddyState.facingLeft ? buddyState.x - 16 : buddyState.x + 92;
       const rockY = buddyState.y + 38;
       spawnRockChips(rockX, rockY);
@@ -1273,6 +1285,7 @@
     setTimeout(() => {
       buddyState.isBusy = false;
       voltBuddy.classList.remove("is-iron-splitting");
+      if (!playMode) return;
       if (thenDash && !buddyState.isPetted) {
         pickNextWaypoint(false);
         buddyState.restingUntil = 0;
@@ -1285,18 +1298,20 @@
 
   // Aang Avatar State surge on click!
   const triggerAvatarState = () => {
-    if (!aangBuddy || aangState.isBusy) return;
+    if (!playMode || !aangBuddy || aangState.isBusy || !aangState.isOut) return;
     aangState.isBusy = true;
     aangBuddy.classList.add("is-avatar-state");
     setAangMove("avatar-state", "AVATAR STATE!");
     spawnSpeech(aangState.x + 36, aangState.y - 6, "AVATAR STATE!");
     for (let i = 0; i < 6; i += 1) {
-      setTimeout(() => spawnWindPuff(aangState.x + 36, aangState.y + 52), i * 80);
+      setTimeout(() => {
+        if (playMode) spawnWindPuff(aangState.x + 36, aangState.y + 52);
+      }, i * 80);
     }
     setTimeout(() => {
       aangState.isBusy = false;
       aangBuddy.classList.remove("is-avatar-state");
-      if (!aangState.isPetted) {
+      if (playMode && !aangState.isPetted) {
         pickAangWaypoint(true);
         aangState.restingUntil = 0;
         setAangMove("gliding", "AIR SCOOTER");
@@ -1392,18 +1407,80 @@
     }
   };
 
-  // Opening placements
-  if (voltCarrier) {
-    voltCarrier.style.transform = `translate3d(${buddyState.x.toFixed(2)}px, ${buddyState.y.toFixed(2)}px, 0)`;
-    if (!prefersReducedMotion) {
-      triggerThunderbolt(true);
-    } else {
-      setBuddyMove("idle", "PIKA READY");
+  // ---------- PLAY MODE LIFECYCLE (CLEAN BY DEFAULT FOR EMPLOYERS) ----------
+  const applyPlayMode = (enabled, { announce = false, animateEntrance = false } = {}) => {
+    playMode = Boolean(enabled);
+    root.setAttribute("data-play-mode", playMode ? "on" : "off");
+    sessionStorage.setItem("ss-play-mode", playMode ? "on" : "off");
+
+    if (playModeToggle) {
+      playModeToggle.classList.toggle("is-active", playMode);
+      playModeToggle.setAttribute("aria-pressed", String(playMode));
     }
-  }
-  if (aangCarrier) {
-    aangCarrier.style.transform = `translate3d(${aangState.x.toFixed(2)}px, ${aangState.y.toFixed(2)}px, 0)`;
-  }
+
+    if (voltStage) voltStage.hidden = !playMode;
+    if (pokeballDock) pokeballDock.hidden = !playMode;
+
+    if (playMode) {
+      buddyState.isOut = true;
+      aangState.isOut = true;
+      if (voltCarrier) voltCarrier.hidden = false;
+      if (aangCarrier) aangCarrier.hidden = false;
+      document.querySelector('[data-summon="pika"]')?.classList.add("is-out");
+      document.querySelector('[data-summon="aang"]')?.classList.add("is-out");
+
+      buddyState.isBusy = false;
+      aangState.isBusy = false;
+      buddyState.isPetted = false;
+      buddyState.restingUntil = 0;
+      aangState.restingUntil = 0;
+      buddyState.lastActivity = performance.now();
+
+      if (voltCarrier) {
+        voltCarrier.style.transform = `translate3d(${buddyState.x.toFixed(2)}px, ${buddyState.y.toFixed(2)}px, 0)`;
+      }
+      if (aangCarrier) {
+        aangCarrier.style.transform = `translate3d(${aangState.x.toFixed(2)}px, ${aangState.y.toFixed(2)}px, 0)`;
+      }
+
+      if (animateEntrance && !prefersReducedMotion) {
+        spawnBallBurst(buddyState.x + 36, buddyState.y + 38);
+        triggerThunderbolt(true);
+        pickAangWaypoint(true);
+        setAangMove("gliding", "AIR SCOOTER");
+      } else if (prefersReducedMotion) {
+        setBuddyMove("idle", "PIKA READY");
+      }
+
+      if (announce) {
+        showToast(
+          "PLAY MODE · ON",
+          "Pikachu & Aang are loose!",
+          "Click Pikachu for moves, pet him with your cursor, click Aang for Avatar State, or summon starters below."
+        );
+      }
+    } else {
+      if (voltTrail) voltTrail.innerHTML = "";
+      buddyState.isBusy = false;
+      buddyState.isPetted = false;
+      aangState.isBusy = false;
+      voltBuddy?.classList.remove("is-zapping", "is-flipping", "is-iron-splitting", "is-petted", "is-running");
+      aangBuddy?.classList.remove("is-avatar-state");
+      if (announce) {
+        showToast(
+          "PLAY MODE · OFF",
+          "Clean view restored",
+          "Companions are docked—click Play anytime to bring them back."
+        );
+      }
+    }
+  };
+
+  playModeToggle?.addEventListener("click", () => {
+    applyPlayMode(!playMode, { announce: true, animateEntrance: !playMode });
+  });
+
+  applyPlayMode(playMode, { announce: false, animateEntrance: false });
 
   // Click Pikachu: cycles Iron Tail (Rock Split!) -> 360° Backflip! -> Thunderbolt ⚡
   let clickActionToggle = 0;
@@ -1424,7 +1501,7 @@
     let releaseTimer = null;
     let lastHeart = 0;
     const pet = () => {
-      if (!el || state.isBusy) return;
+      if (!playMode || !el || state.isBusy) return;
       state.isPetted = true;
       buddyState.lastActivity = performance.now();
       state.tx = state.x;
@@ -1487,6 +1564,26 @@
         return;
       }
 
+      if (which === "aang" && aangCarrier) {
+        aangState.isOut = !aangState.isOut;
+        aangCarrier.hidden = !aangState.isOut;
+        btn.classList.toggle("is-out", aangState.isOut);
+        if (aangState.isOut) {
+          aangState.x = Math.max(56, originX - 36);
+          aangState.y = Math.max(90, originY - 40);
+          pickAangWaypoint(true);
+          aangState.restingUntil = 0;
+          setAangMove("gliding", "AIR SCOOTER");
+          spawnWindPuff(originX, originY);
+          spawnSpeech(originX, originY - 26, "YIP YIP!");
+        } else {
+          aangState.isBusy = false;
+          aangBuddy?.classList.remove("is-avatar-state");
+          spawnWindPuff(aangState.x + 36, aangState.y + 52);
+        }
+        return;
+      }
+
       const targetMap = { ember: emberState, aqua: aquaState, bulba: bulbaState };
       const calloutMap = { ember: "GO CHARMANDER!", aqua: "GO SQUIRTLE!", bulba: "GO BULBASAUR!" };
       const target = targetMap[which];
@@ -1528,7 +1625,7 @@
     const dt = Math.min(0.04, (now - lastFrame) / 1000);
     lastFrame = now;
 
-    if (!prefersReducedMotion) {
+    if (playMode && !prefersReducedMotion) {
       // 1. Step Pikachu
       if (voltCarrier && voltBuddy && buddyState.isOut) {
         if (!buddyState.isBusy && !buddyState.isPetted && moveSmoothly(buddyState, dt)) {
@@ -1575,7 +1672,7 @@
       }
 
       // 2. Step Aang on Air Scooter
-      if (aangCarrier && aangBuddy) {
+      if (aangCarrier && aangBuddy && aangState.isOut) {
         if (!aangState.isBusy && !aangState.isPetted && moveSmoothly(aangState, dt)) {
           if (Math.abs(aangState.vx) > 8) {
             aangState.facingLeft = aangState.vx < 0;
@@ -1601,6 +1698,7 @@
       // 3. Detect Pikachu <-> Aang meetup and trigger duo interaction!
       if (
         buddyState.isOut &&
+        aangState.isOut &&
         !buddyState.isBusy &&
         !aangState.isBusy &&
         !buddyState.isPetted &&
@@ -1667,7 +1765,7 @@
       link.classList.toggle("is-active", link.dataset.nav === activeId);
     });
 
-    if (isScrollingEvent && !prefersReducedMotion) {
+    if (playMode && isScrollingEvent && !prefersReducedMotion) {
       buddyState.lastActivity = performance.now();
       const now = performance.now();
       if (buddyState.isOut && !buddyState.isBusy && !buddyState.isPetted) {

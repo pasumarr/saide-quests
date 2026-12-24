@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="beige" data-palette="hyrule">
+<html lang="en" data-theme="beige" data-palette="hyrule" data-play-mode="off">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -13,7 +13,7 @@
     href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="./styles.css?v=4" />
+  <link rel="stylesheet" href="./styles.css?v=5" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -39,7 +39,7 @@
   <div class="grain" aria-hidden="true"></div>
 
   <!-- Free-Roaming Electric Companion (100% original SVG art) -->
-  <div class="volt-stage" id="voltStage" aria-label="Interactive roaming electric companion">
+  <div class="volt-stage" id="voltStage" aria-label="Interactive roaming companions" hidden>
     <div class="volt-trail-layer" id="voltTrail" aria-hidden="true"></div>
 
     <div class="volt-carrier" id="voltCarrier">
@@ -355,6 +355,17 @@
       </nav>
 
       <div class="header-actions">
+        <button
+          class="play-toggle"
+          id="playModeToggle"
+          type="button"
+          aria-pressed="false"
+          title="Toggle Play Mode — summon roaming Pikachu, Aang &amp; Kanto starters"
+        >
+          <span class="play-toggle__dot" aria-hidden="true"></span>
+          <span class="play-toggle__label">Play</span>
+        </button>
+
         <div class="theme-switch" role="group" aria-label="Surface theme">
           <button class="theme-btn is-active" type="button" data-theme-set="dark">Dark</button>
           <button class="theme-btn" type="button" data-theme-set="beige">Beige</button>
@@ -1214,8 +1225,8 @@
     <button class="palette-btn" type="button" data-palette="volt">VOLT</button>
   </div>
 
-  <!-- Interactive Poké Ball Belt (bottom-right: Pikachu, Charmander, Squirtle, Bulbasaur) -->
-  <div class="pokeball-dock" role="group" aria-label="Poké Ball companion switcher">
+  <!-- Play Mode Companion Dock (bottom-right: Pikachu, Charmander, Squirtle, Bulbasaur & Aang) -->
+  <div class="pokeball-dock" id="pokeballDock" role="group" aria-label="Play Mode companion dock" hidden>
     <button class="pokeball-btn is-out" type="button" data-summon="pika" title="Pikachu — summon / recall" aria-label="Pikachu Poké Ball">
       <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
         <circle cx="14" cy="14" r="11" class="ball-lower" />
@@ -1248,6 +1259,14 @@
         <circle cx="14" cy="14" r="3.4" class="ball-core" />
       </svg>
     </button>
+    <span class="dock-divider" aria-hidden="true"></span>
+    <button class="pokeball-btn pokeball-btn--aang is-out" type="button" data-summon="aang" title="Aang (Air Scooter) — summon / recall" aria-label="Aang Air Scooter toggle">
+      <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+        <circle cx="14" cy="14" r="11" class="air-orb-bg" />
+        <path d="M8.5 12.2 C10.5 8.8, 16.5 8.5, 18.4 11.4 C20 13.8, 17.8 17.2, 14.5 17 C12 16.8, 11.2 14.6, 12.6 13.2 C13.7 12.1, 15.6 12.5, 15.6 14" class="air-orb-swirl" />
+        <path d="M7.5 16.8 Q13.5 21 20.5 16.4" class="air-orb-breeze" />
+      </svg>
+    </button>
   </div>
 
   <!-- Subtle Calling-Card Flash Overlay (Persona 5 Easter Egg) -->
@@ -1278,6 +1297,6 @@
   </dialog>
 
   <script src="./world-land.js?v=2" defer></script>
-  <script src="./script.js?v=2" defer></script>
+  <script src="./script.js?v=3" defer></script>
 </body>
 </html>

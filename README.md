@@ -14,7 +14,7 @@ A handcrafted, zero-framework personal website showcasing who I am as a first-ye
 - **03 — Worlds:** The games, anime, and stories I love—Zelda, Persona 5, Smash Bros (interactive Joker / Pikachu switcher), One Piece, Frieren, Avatar, and accents/languages.
 - **04 — Off the Clock:** Favorite foods (Pani Puri at #1, Starbucks Iced Caramel Latte at #2) plus an interactive top-down animated swimming pool lane with a live lap counter.
 - **05 — Places I've Been:** 13 destinations (+ hidden **Pin 00 Waterloo**) with region filters (`All`, `Canada`, `USA`, `India`, `Mexico`).
-- **06 — Contact & Extras:** LinkedIn, Instagram (`@pasumar.sai`), GitHub (`pasumarr`), **9 theme combinations** (`Dark / Beige / Light` × `Hyrule / Phantom / Volt`), **8 hidden Easter eggs**, free-roaming **Pikachu** & **Aang**, and a 4-Poké-Ball dock (Pikachu, Charmander, Squirtle, Bulbasaur).
+- **06 — Contact & Extras:** LinkedIn, Instagram (`@pasumar.sai`), GitHub (`pasumarr`), **9 theme combinations** (`Dark / Beige / Light` × `Hyrule / Phantom / Volt`), **8 hidden Easter eggs**, and an opt-in **Play Mode** toggle in the header (clean recruiter-ready view by default; toggle `Play` to unleash roaming **Pikachu**, **Aang**, and the companion dock with Charmander, Squirtle, Bulbasaur, and Aang).
 
 ## Project Structure
 
