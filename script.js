@@ -229,15 +229,131 @@
     ];
     let regionIdx = 0;
 
-    // Fibonacci sphere lattice points
-    const dots = [];
-    const DOT_COUNT = 520;
-    const goldenAngle = Math.PI * (3 - Math.sqrt(5));
-    for (let i = 0; i < DOT_COUNT; i += 1) {
-      const y = 1 - (i / (DOT_COUNT - 1)) * 2;
-      const r = Math.sqrt(Math.max(0, 1 - y * y));
-      const theta = goldenAngle * i;
-      dots.push({ x: Math.cos(theta) * r, y, z: Math.sin(theta) * r });
+    // Build real Earth equirectangular texture from Natural Earth 110m coastlines (window.WORLD_LAND)
+    const TEX_W = 1024;
+    const TEX_H = 512;
+    const earthTexCanvas = document.createElement("canvas");
+    earthTexCanvas.width = TEX_W;
+    earthTexCanvas.height = TEX_H;
+    const etx = earthTexCanvas.getContext("2d");
+
+    // Deep realistic ocean gradient (slightly richer navy near poles, vibrant ocean blue mid-latitudes)
+    const oceanGrad = etx.createLinearGradient(0, 0, 0, TEX_H);
+    oceanGrad.addColorStop(0.0, "#1d4b6f");
+    oceanGrad.addColorStop(0.18, "#164e7a");
+    oceanGrad.addColorStop(0.5, "#156396");
+    oceanGrad.addColorStop(0.82, "#164e7a");
+    oceanGrad.addColorStop(1.0, "#1d4b6f");
+    etx.fillStyle = oceanGrad;
+    etx.fillRect(0, 0, TEX_W, TEX_H);
+
+    // Subtle ocean bathymetry bands & graticule
+    etx.strokeStyle = "rgba(180, 224, 255, 0.14)";
+    etx.lineWidth = 1;
+    for (let lat = -60; lat <= 60; lat += 30) {
+      const y = ((90 - lat) / 180) * TEX_H;
+      etx.beginPath();
+      etx.moveTo(0, y);
+      etx.lineTo(TEX_W, y);
+      etx.stroke();
+    }
+    for (let lon = -150; lon <= 180; lon += 30) {
+      const x = ((lon + 180) / 360) * TEX_W;
+      etx.beginPath();
+      etx.moveTo(x, 0);
+      etx.lineTo(x, TEX_H);
+      etx.stroke();
+    }
+
+    // Paint real Natural Earth continents with latitude-based biome colors (forests, deserts, ice caps)
+    const biomeGrad = etx.createLinearGradient(0, 0, 0, TEX_H);
+    biomeGrad.addColorStop(0.0, "#e2ebf0");
+    biomeGrad.addColorStop(0.09, "#d3dfe6");
+    biomeGrad.addColorStop(0.15, "#5c8c5e");
+    biomeGrad.addColorStop(0.28, "#4c8a52");
+    biomeGrad.addColorStop(0.39, "#7d9c58");
+    biomeGrad.addColorStop(0.46, "#3c7e47");
+    biomeGrad.addColorStop(0.54, "#3b7c46");
+    biomeGrad.addColorStop(0.66, "#8aa05e");
+    biomeGrad.addColorStop(0.76, "#5d8757");
+    biomeGrad.addColorStop(0.86, "#dce5eb");
+    biomeGrad.addColorStop(1.0, "#eaf1f5");
+
+    const landRings = Array.isArray(window.WORLD_LAND) ? window.WORLD_LAND : [];
+    const drawAllRings = () => {
+      landRings.forEach((ring) => {
+        if (!ring || ring.length < 3) return;
+        etx.beginPath();
+        for (let i = 0; i < ring.length; i += 1) {
+          const x = ((ring[i][0] + 180) / 360) * TEX_W;
+          const y = ((90 - ring[i][1]) / 180) * TEX_H;
+          if (i === 0) etx.moveTo(x, y);
+          else etx.lineTo(x, y);
+        }
+        etx.closePath();
+        etx.fill();
+        etx.stroke();
+      });
+    };
+
+    // Soft coastal shallow-water halo
+    etx.save();
+    etx.strokeStyle = "rgba(88, 194, 224, 0.45)";
+    etx.lineWidth = 4.5;
+    etx.lineJoin = "round";
+    etx.fillStyle = "rgba(88, 194, 224, 0.25)";
+    drawAllRings();
+    etx.restore();
+
+    // Actual crisp landmass fill + shoreline edge
+    etx.save();
+    etx.fillStyle = biomeGrad;
+    etx.strokeStyle = "rgba(215, 240, 220, 0.45)";
+    etx.lineWidth = 1;
+    etx.lineJoin = "round";
+    drawAllRings();
+    etx.restore();
+
+    // Cache equirectangular texture RGBA bytes for super-fast 3D sphere shading
+    const texData = etx.getImageData(0, 0, TEX_W, TEX_H).data;
+
+    // Precompute sphere pixel buffer (320×320 shaded disk composited crisply onto 640×640 canvas)
+    const SPHERE_RES = 320;
+    const SPHERE_R = 148;
+    const SPHERE_C = SPHERE_RES / 2;
+    const sphereCanvas = document.createElement("canvas");
+    sphereCanvas.width = SPHERE_RES;
+    sphereCanvas.height = SPHERE_RES;
+    const sctx = sphereCanvas.getContext("2d");
+    const sphereImg = sctx.createImageData(SPHERE_RES, SPHERE_RES);
+    const outPixels = sphereImg.data;
+
+    // Precompute unit normal + lighting factor per visible pixel inside the sphere
+    const diskPixels = [];
+    const lx = -0.42;
+    const ly = 0.42;
+    const lz = 0.80;
+    for (let py = 0; py < SPHERE_RES; py += 1) {
+      const y2 = (SPHERE_C - py) / SPHERE_R;
+      const y2Sq = y2 * y2;
+      if (y2Sq > 1) continue;
+      for (let px = 0; px < SPHERE_RES; px += 1) {
+        const x1 = (px - SPHERE_C) / SPHERE_R;
+        const rSq = x1 * x1 + y2Sq;
+        if (rSq > 1) continue;
+        const z2 = Math.sqrt(1 - rSq);
+        const idx = (py * SPHERE_RES + px) * 4;
+        const ndotl = Math.max(0, x1 * lx + y2 * ly + z2 * lz);
+        const shade = 0.34 + 0.72 * ndotl;
+        const rim = Math.pow(1 - z2, 2.8);
+        // Subtle specular ocean/atmosphere glint
+        const hx = lx;
+        const hy = ly;
+        const hz = lz + 1;
+        const hlen = Math.hypot(hx, hy, hz);
+        const spec = Math.pow(Math.max(0, (x1 * hx + y2 * hy + z2 * hz) / hlen), 24) * 0.24;
+        diskPixels.push(idx, x1, y2, z2, shade, rim, spec);
+      }
     }
 
     const latLonToVec = (lat, lon) => {
@@ -443,33 +559,92 @@
 
         ctx.clearRect(0, 0, w, h);
 
-        const bodyGrad = ctx.createRadialGradient(
-          cx - rad * 0.32,
-          cy - rad * 0.34,
-          rad * 0.12,
-          cx,
-          cy,
-          rad * 1.05
-        );
-        if (isDark) {
-          bodyGrad.addColorStop(0, "rgba(255, 255, 255, 0.08)");
-          bodyGrad.addColorStop(0.65, surface);
-          bodyGrad.addColorStop(1, "rgba(0, 0, 0, 0.55)");
-        } else {
-          bodyGrad.addColorStop(0, "#ffffff");
-          bodyGrad.addColorStop(0.7, surface);
-          bodyGrad.addColorStop(1, "rgba(31, 25, 19, 0.16)");
-        }
-
+        // Soft outer atmospheric Fresnel halo glow behind Earth
+        const haloGrad = ctx.createRadialGradient(cx, cy, rad * 0.9, cx, cy, rad * 1.18);
+        haloGrad.addColorStop(0, "rgba(74, 178, 255, 0.34)");
+        haloGrad.addColorStop(0.55, "rgba(74, 178, 255, 0.12)");
+        haloGrad.addColorStop(1, "rgba(74, 178, 255, 0)");
         ctx.beginPath();
-        ctx.arc(cx, cy, rad, 0, Math.PI * 2);
-        ctx.fillStyle = bodyGrad;
+        ctx.arc(cx, cy, rad * 1.18, 0, Math.PI * 2);
+        ctx.fillStyle = haloGrad;
         ctx.fill();
 
+        // Render true 3D orthographic sunlit Earth into sphereCanvas
+        const cosY = Math.cos(rotY);
+        const sinY = Math.sin(rotY);
+        const cosX = Math.cos(rotX);
+        const sinX = Math.sin(rotX);
+        const invDeg = 180 / Math.PI;
+        const lonScale = TEX_W / 360;
+        const latScale = TEX_H / 180;
+        const cloudShift = Math.floor((now * 0.008) % TEX_W);
+
+        for (let i = 0; i < diskPixels.length; i += 7) {
+          const idx = diskPixels[i];
+          const x1 = diskPixels[i + 1];
+          const y2 = diskPixels[i + 2];
+          const z2 = diskPixels[i + 3];
+          const shade = diskPixels[i + 4];
+          const rim = diskPixels[i + 5];
+          const spec = diskPixels[i + 6];
+
+          // Inverse rotate X then Y back to world unit vector
+          const vy = y2 * cosX + z2 * sinX;
+          const z1 = -y2 * sinX + z2 * cosX;
+          const vx = x1 * cosY + z1 * sinY;
+          const vz = -x1 * sinY + z1 * cosY;
+
+          const lat = Math.asin(vy > 1 ? 1 : vy < -1 ? -1 : vy) * invDeg;
+          let lon = Math.atan2(vz, -vx) * invDeg - 180;
+          if (lon < -180) lon += 360;
+          else if (lon >= 180) lon -= 360;
+
+          const tx = Math.floor((lon + 180) * lonScale) & 1023;
+          let ty = Math.floor((90 - lat) * latScale);
+          if (ty < 0) ty = 0;
+          else if (ty >= TEX_H) ty = TEX_H - 1;
+          const tidx = (ty * TEX_W + tx) * 4;
+
+          // Subtle animated wispy cloud streaks drifting eastward
+          const cxCloud = (tx + cloudShift) & 1023;
+          const cWave =
+            Math.sin(cxCloud * 0.025 + Math.cos(ty * 0.05) * 2.2) *
+            Math.cos(ty * 0.042 + cxCloud * 0.011);
+          const cloudAlpha = cWave > 0.56 ? (cWave - 0.56) * 0.72 : 0;
+
+          const tr = texData[tidx] * (1 - cloudAlpha) + 245 * cloudAlpha;
+          const tg = texData[tidx + 1] * (1 - cloudAlpha) + 250 * cloudAlpha;
+          const tb = texData[tidx + 2] * (1 - cloudAlpha) + 255 * cloudAlpha;
+
+          // Apply sunlight shading, Fresnel atmosphere rim, and subtle specular glint
+          let r = tr * shade + 100 * rim * 0.65 + 255 * spec;
+          let g = tg * shade + 195 * rim * 0.78 + 255 * spec;
+          let b = tb * shade + 255 * rim * 0.95 + 255 * spec;
+
+          outPixels[idx] = r > 255 ? 255 : r;
+          outPixels[idx + 1] = g > 255 ? 255 : g;
+          outPixels[idx + 2] = b > 255 ? 255 : b;
+          outPixels[idx + 3] = 255;
+        }
+        sctx.putImageData(sphereImg, 0, 0);
+
+        // Composite Earth onto the Retina display canvas clipped to a razor-sharp circle
+        const drawScale = rad / SPHERE_R;
+        const drawSize = SPHERE_RES * drawScale;
+        ctx.save();
         ctx.beginPath();
         ctx.arc(cx, cy, rad, 0, Math.PI * 2);
-        ctx.strokeStyle = accent;
-        ctx.globalAlpha = 0.55;
+        ctx.clip();
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = "high";
+        ctx.drawImage(sphereCanvas, cx - drawSize / 2, cy - drawSize / 2, drawSize, drawSize);
+        ctx.restore();
+
+        // Crisp subtle orbital calibration ring & rim highlight
+        ctx.beginPath();
+        ctx.arc(cx, cy, rad, 0, Math.PI * 2);
+        ctx.strokeStyle = isDark ? "rgba(130, 210, 255, 0.45)" : "rgba(21, 99, 150, 0.42)";
+        ctx.globalAlpha = 0.9;
         ctx.lineWidth = 2;
         ctx.stroke();
 
@@ -477,42 +652,10 @@
         ctx.arc(cx, cy, rad * 1.11, 0, Math.PI * 2);
         ctx.setLineDash([4, 10]);
         ctx.strokeStyle = accent;
-        ctx.globalAlpha = 0.28;
+        ctx.globalAlpha = 0.3;
         ctx.lineWidth = 1.5;
         ctx.stroke();
         ctx.setLineDash([]);
-
-        ctx.lineWidth = 1;
-        ctx.strokeStyle = text;
-        for (let lat = -60; lat <= 60; lat += 30) {
-          ctx.beginPath();
-          let started = false;
-          for (let lon = -180; lon <= 180; lon += 8) {
-            const p = project(latLonToVec(lat, lon), rotY, rotX, cx, cy, rad);
-            if (p.z >= 0) {
-              if (!started) {
-                ctx.moveTo(p.x, p.y);
-                started = true;
-              } else {
-                ctx.lineTo(p.x, p.y);
-              }
-            } else {
-              started = false;
-            }
-          }
-          ctx.globalAlpha = 0.08;
-          ctx.stroke();
-        }
-
-        dots.forEach((d) => {
-          const p = project(d, rotY, rotX, cx, cy, rad);
-          const depth = (p.z + 1) / 2;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, 1.2 + depth * 1.5, 0, Math.PI * 2);
-          ctx.fillStyle = p.z > 0 ? text : accent;
-          ctx.globalAlpha = p.z > 0 ? 0.14 + depth * 0.24 : 0.04;
-          ctx.fill();
-        });
 
         const arcDestinations = [cityVecs[1], cityVecs[4], cityVecs[6], cityVecs[7], cityVecs[12], cityVecs[13]];
         const pulsePhase = (now * 0.00055) % 1;
